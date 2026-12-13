@@ -1,0 +1,1280 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns,calc,positioning,decorations.pathreplacing,shapes.geometric}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+\def\UrlBreaks{\do\/\do-\do_}
+
+\hypersetup{
+  pdftitle={Two Dedekind Zeta Values Recognize Arithmetical Equivalence of Number Fields},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+\numberwithin{equation}{section}
+
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\RePart}{Re}
+\DeclareMathOperator{\ImPart}{Im}
+\DeclareMathOperator{\Mat}{Mat}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\MTM}{MTM}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\comp}{comp}
+\DeclareMathOperator{\ev}{ev}
+\DeclareMathOperator{\reg}{reg}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\spanQ}{span}
+
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\Be}{\mathrm{Be}}
+\newcommand{\Bo}{\mathrm{Bo}}
+\newcommand{\Zag}{\mathrm{Zag}}
+\newcommand{\MHS}{\mathrm{MHS}}
+\newcommand{\calO}{\mathcal{O}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\frakp}{\mathfrak{p}}
+\newcommand{\one}{\mathbf{1}}
+
+\title[Two Dedekind Zeta Values Recognize Arithmetical Equivalence]{Two Dedekind Zeta Values Recognize Arithmetical Equivalence of Number Fields}
+\author{Dave Goel}
+\subjclass[2020]{Primary 11R42, 11J81; Secondary 11R70, 14F42, 19F27}
+\keywords{Dedekind zeta function, arithmetical equivalence, Borel regulator, Artin $L$-functions, Grothendieck's period conjecture, algebraic independence}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize First version: December 13, 2026. This version: December 13, 2026.
+\end{center}
+\vspace{0.25\baselineskip}
+
+\begin{abstract}
+Two number fields are arithmetically equivalent if their Dedekind zeta functions coincide identically. Building on Grothendieck's period conjecture for rational mixed Tate motives over number fields---established in our companion preprint using recent motivic universality, period orbit bound, and \'etale realization preprints---we prove that just two opposite-parity integer values recognize arithmetical equivalence completely. For opposite-parity integers $p, q \ge 2$, set $Z_{p,q}(F) := \zeta_F(p)\zeta_F(q)$ \textup{(e.g.\ $Z(F) := Z_{2,3}(F)$)}; then the polynomial relation ideal over $\Qbar(\pi)$ among $(Z_{p,q}(F_1), \dots, Z_{p,q}(F_r))$ equals identically the binomial relation ideal of $(\zeta_{F_1}(s), \dots, \zeta_{F_r}(s))$. Thus two fields are arithmetically equivalent iff $Z_{p,q}(F)$ and $Z_{p,q}(K)$ are algebraically dependent over $\Qbar(\pi)$, whereas no single parity suffices. Wedderburn splitting of Borel and Dirichlet regulators further yields multi-weight transcendence degrees, all-weight independence, linear independence of $\{1, Z_{p,q}(F_j)\}$ for pairwise non-arithmetically-equivalent fields, and tower independence under normal-closure separation.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Two number fields $F$ and $K$ are called \emph{arithmetically equivalent} if they have the same Dedekind zeta function, $\zeta_F(s) \equiv \zeta_K(s)$. By the classical theorem of Gassmann~\cite{Gas26} and Perlis~\cite{Per77}, arithmetical equivalence is characterized by matching residue degrees over every rational prime $\ell$, or equivalently by the isomorphism of permutation representations $\Ind_{H_F}^G \one \cong \Ind_{H_K}^G \one$ inside the Galois group $G = \Gal(L/\QQ)$ of a common Galois closure $L/\QQ$ (with $H_F = \Gal(L/F)$, $H_K = \Gal(L/K)$)---the number-theoretic counterpart of Sunada's isospectral manifolds~\cite{Sun85}. Although arithmetically equivalent fields share the same degree, signature, discriminant, and product $h_F \Reg(F)$, they need not be isomorphic starting in degree~$7$~\cite{Per77} and need not share the same class number~\cite{dSP94}; finer invariants distinguishing non-isomorphic arithmetically equivalent fields include refined representation-theoretic equivalences~\cite{Pra17} and full collections of Dirichlet $L$-series~\cite{CdSLMS19}.
+
+While arithmetical equivalence is characterized classically by prime-splitting data across all primes (or by Gassmann's group-theoretic criterion on $\Gal(L/\QQ)$), no finite set of special values of $\zeta_F(s)$ was known to determine $\zeta_F(s)$---let alone recognize arithmetical equivalence from a single real invariant. At $s = 1$, assuming the weak Schanuel conjecture (WSC), the recent preprint of Cruz~\cite[Theorems~A and~B]{Cru25} proved that for pairwise non-arithmetically-equivalent \emph{totally real} number fields, $\Qbar$-linear dependence of $\Res_{s=1}\zeta_F(s)$ recognizes arithmetical equivalence and the residues $\Res_{s=1}\zeta_F(s)$ are linearly independent over $\Qbar$. Higher $K$-theoretic refinements of arithmetical equivalence have also been investigated in the recent preprint of Komiya~\cite{Kom26}. On the transcendental side, Grothendieck's period conjecture~\cite[p.~102, footnote~(10)]{Gro66},~\cite[\S23.4.1]{And04},~\cite[Ch.~13]{HMS17} was addressed in the December~2026 preprint~\cite{OAI-OZ} only for unramified mixed Tate motives over $\ZZ$ (covering $\zeta(2k+1)$ over $\QQ$, where $r_2 = 0$ and weight-$1$ units vanish), while the December~2026 preprint~\cite{OAI-Leo} developed a weight-$1$ $p$-adic regulator block factorization for units and $p$-units.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Stealth,
+  every node/.style={inner sep=2pt}
+]
+\definecolor{priorGreenFill}{HTML}{CFEBD9}
+\definecolor{priorGreenEdge}{HTML}{2E7D4F}
+\definecolor{newGreenFill}{HTML}{4FA66E}
+\definecolor{newGreenHatch}{HTML}{1D5C36}
+\definecolor{newGreenEdge}{HTML}{144728}
+\definecolor{blindRedFill}{HTML}{F2C6C6}
+\definecolor{blindRedEdge}{HTML}{A63A3A}
+\definecolor{openGreyFill}{HTML}{ECEFF2}
+\definecolor{openGreyEdge}{HTML}{7A848E}
+
+\def\cA{0.00}  \def\wA{2.94}
+\def\cB{3.06}  \def\wB{2.94}
+\def\xdiv{6.18}
+\def\cC{6.36}  \def\wC{5.70}
+\def\rh{0.81}
+
+\newcommand{\drawZetaGrid}[2]{%
+  \begin{scope}[yshift=#1 cm]
+    \def\ryA{0.00}  %
+    \def\ryB{0.91}  %
+    \def\ryC{1.82}  %
+    \def\ryD{3.00}  %
+
+    \node[anchor=east, align=right, font=\scriptsize] at (-0.16, \ryA+0.405) {Totally real $F$\\[-1.5pt]{\fontsize{5.4}{6.2}\selectfont\color{black!65}($r_2 = 0,\; c = 1$)}};
+    \node[anchor=east, align=right, font=\scriptsize] at (-0.16, \ryB+0.405) {Imag.\ quadratic $F$\\[-1.5pt]{\fontsize{5.4}{6.2}\selectfont\color{black!65}($r_1 = 0,\; r_2 = 1$)}};
+    \node[anchor=east, align=right, font=\scriptsize] at (-0.16, \ryC+0.405) {General non-real $F$\\[-1.5pt]{\fontsize{5.3}{6.1}\selectfont\color{black!65}($r_2 \ge 1,\; r_1{+}r_2 \ge 2$)}};
+    \node[anchor=east, align=right, font=\scriptsize] at (-0.16, \ryD+0.405) {Family $(F_1,\dots,F_r\,)$\\[-0.4pt]{\fontsize{5.4}{6.2}\selectfont\color{black!65}(\& all subfields $L^H$)}};
+
+    \draw[dashed, thick, black!55] (-2.74, 2.81) -- (\cC+\wC+0.06, 2.81);
+    \draw[densely dashed, thick, black!45] (\xdiv, -0.06) -- (\xdiv, \ryD+\rh+0.06);
+
+    \fill[blindRedFill] (\cA, \ryA) rectangle (\cA+\wA, \ryA+\rh);
+    \fill[pattern=dots, pattern color=blindRedEdge!45] (\cA, \ryA) rectangle (\cA+\wA, \ryA+\rh);
+    \draw[blindRedEdge, line width=0.8pt] (\cA, \ryA) rectangle (\cA+\wA, \ryA+\rh);
+    \node[fill=blindRedFill, fill opacity=0.95, text opacity=1, inner xsep=1.6pt, inner ysep=0.8pt, text=blindRedEdge!90!black, align=center] at (\cA+0.5*\wA, \ryA+0.405) {\fontsize{5.7}{6.6}\selectfont\textbf{Blind} (Siegel--Klingen)\\[-1.5pt]{\fontsize{4.6}{5.5}\selectfont $\zeta_F(2k) \in \overline{\mathbb{Q}}(\pi)^\times$}};
+
+    \ifnum#2=0
+      \fill[openGreyFill] (\cB, \ryA) rectangle (\cB+\wB, \ryA+\rh);
+      \draw[openGreyEdge, dashed, line width=0.75pt] (\cB, \ryA) rectangle (\cB+\wB, \ryA+\rh);
+      \node[text=openGreyEdge!90!black, align=center] at (\cB+0.5*\wB, \ryA+0.405) {\fontsize{5.7}{6.6}\selectfont\textbf{?} Open ($q \ge 3$)\\[-1.5pt]{\fontsize{4.6}{5.5}\selectfont (WSC $s{=}1$ only: [Cru25])}};
+    \else
+      \fill[newGreenFill] (\cB, \ryA) rectangle (\cB+\wB, \ryA+\rh);
+      \fill[pattern=north east lines, pattern color=newGreenHatch] (\cB, \ryA) rectangle (\cB+\wB, \ryA+\rh);
+      \draw[newGreenEdge, line width=0.9pt] (\cB, \ryA) rectangle (\cB+\wB, \ryA+\rh);
+      \node[fill=white, fill opacity=0.96, text opacity=1, rounded corners=1.4pt, inner xsep=2.2pt, inner ysep=1.2pt, text=newGreenEdge, align=center] at (\cB+0.5*\wB, \ryA+0.405) {\fontsize{5.5}{6.4}\selectfont\textbf{NEW:} $I_q = \widehat{G}$\\[-1.2pt]{\fontsize{4.6}{5.5}\selectfont Lin.\ indep.\ $\zeta_{F_j}(q)$}};
+    \fi
+
+    \ifnum#2=0
+      \fill[openGreyFill] (\cC, \ryA) rectangle (\cC+\wC, \ryA+\rh);
+      \draw[openGreyEdge, dashed, line width=0.75pt] (\cC, \ryA) rectangle (\cC+\wC, \ryA+\rh);
+      \node[text=openGreyEdge!90!black, align=center, font=\fontsize{5.8}{6.6}\selectfont] at (\cC+0.5*\wC, \ryA+0.405) {\textbf{?}\;\; All primes / Gassmann [Gas26, Per77]};
+    \else
+      \fill[newGreenFill] (\cC, \ryA) rectangle (\cC+\wC, \ryA+\rh);
+      \fill[pattern=north east lines, pattern color=newGreenHatch] (\cC, \ryA) rectangle (\cC+\wC, \ryA+\rh);
+      \draw[newGreenEdge, line width=0.95pt] (\cC, \ryA) rectangle (\cC+\wC, \ryA+\rh);
+      \node[fill=white, fill opacity=0.96, text opacity=1, rounded corners=1.4pt, inner xsep=2.8pt, inner ysep=1.1pt, text=newGreenEdge, align=center] at (\cC+0.5*\wC, \ryA+0.405) {\fontsize{5.4}{6.4}\selectfont\textbf{NEW: EXACT} ($I_p \cup I_q = \widehat{G}$)\\[-0.5pt]{\fontsize{4.6}{5.5}\selectfont All odd $\zeta_F(q)$ (\& $\operatorname{Reg}(F)$ if $[F{:}\mathbb{Q}]{>}1$) indep.}};
+    \fi
+
+    \ifnum#2=0
+      \fill[openGreyFill] (\cA, \ryB) rectangle (\cA+\wA, \ryB+\rh);
+      \draw[openGreyEdge, dashed, line width=0.75pt] (\cA, \ryB) rectangle (\cA+\wA, \ryB+\rh);
+      \node[text=openGreyEdge!90!black, align=center] at (\cA+0.5*\wA, \ryB+0.405) {\fontsize{5.7}{6.6}\selectfont\textbf{?} Open ($L(2k,\chi_F)$)\\[-1.5pt]{\fontsize{4.6}{5.5}\selectfont non-critical even weight}};
+    \else
+      \fill[newGreenFill] (\cA, \ryB) rectangle (\cA+\wA, \ryB+\rh);
+      \fill[pattern=north east lines, pattern color=newGreenHatch] (\cA, \ryB) rectangle (\cA+\wA, \ryB+\rh);
+      \draw[newGreenEdge, line width=0.9pt] (\cA, \ryB) rectangle (\cA+\wA, \ryB+\rh);
+      \node[fill=white, fill opacity=0.96, text opacity=1, rounded corners=1.4pt, inner xsep=2.2pt, inner ysep=1.2pt, text=newGreenEdge, align=center] at (\cA+0.5*\wA, \ryB+0.405) {\fontsize{5.5}{6.4}\selectfont\textbf{NEW:} $I_p = \{\chi_F\}$\\[-1.2pt]{\fontsize{4.6}{5.5}\selectfont Transc.\ over $\overline{\mathbb{Q}}(\pi)$}};
+    \fi
+
+    \fill[blindRedFill] (\cB, \ryB) rectangle (\cB+\wB, \ryB+\rh);
+    \fill[pattern=dots, pattern color=blindRedEdge!45] (\cB, \ryB) rectangle (\cB+\wB, \ryB+\rh);
+    \draw[blindRedEdge, line width=0.8pt] (\cB, \ryB) rectangle (\cB+\wB, \ryB+\rh);
+    \node[fill=blindRedFill, fill opacity=0.95, text opacity=1, inner xsep=1.0pt, inner ysep=0.8pt, text=blindRedEdge!90!black, align=center] at (\cB+0.5*\wB, \ryB+0.405) {\fontsize{5.4}{6.3}\selectfont\textbf{Blind} (critical $L$-value)\\[-1.2pt]{\fontsize{3.85}{4.7}\selectfont $\zeta_F(2k{+}1)/\zeta(2k{+}1) \in \overline{\mathbb{Q}}(\pi)^\times$}};
+
+    \ifnum#2=0
+      \fill[openGreyFill] (\cC, \ryB) rectangle (\cC+\wC, \ryB+\rh);
+      \draw[openGreyEdge, dashed, line width=0.75pt] (\cC, \ryB) rectangle (\cC+\wC, \ryB+\rh);
+      \node[text=openGreyEdge!90!black, align=center, font=\fontsize{5.8}{6.6}\selectfont] at (\cC+0.5*\wC, \ryB+0.405) {\textbf{?}\;\; Two-value recognition open};
+    \else
+      \fill[newGreenFill] (\cC, \ryB) rectangle (\cC+\wC, \ryB+\rh);
+      \fill[pattern=north east lines, pattern color=newGreenHatch] (\cC, \ryB) rectangle (\cC+\wC, \ryB+\rh);
+      \draw[newGreenEdge, line width=0.95pt] (\cC, \ryB) rectangle (\cC+\wC, \ryB+\rh);
+      \node[fill=white, fill opacity=0.96, text opacity=1, rounded corners=1.4pt, inner xsep=2.8pt, inner ysep=1.1pt, text=newGreenEdge, align=center] at (\cC+0.5*\wC, \ryB+0.405) {\fontsize{5.5}{6.4}\selectfont\textbf{NEW: EXACT} ($I_p \cup I_q = \widehat{G}$)\\[-0.5pt]{\fontsize{4.65}{5.5}\selectfont All $\zeta_F(2),\zeta_F(3),\zeta_F(4),\dots$ indep.\ over $\overline{\mathbb{Q}}(\pi)$}};
+    \fi
+
+    \ifnum#2=0
+      \fill[openGreyFill] (\cA, \ryC) rectangle (\cA+\wA, \ryC+\rh);
+      \draw[openGreyEdge, dashed, line width=0.75pt] (\cA, \ryC) rectangle (\cA+\wA, \ryC+\rh);
+      \node[text=openGreyEdge!90!black, align=center] at (\cA+0.5*\wA, \ryC+0.405) {\fontsize{5.6}{6.5}\selectfont\textbf{?} Partial ($c{=}-1$)\\[-1.5pt]{\fontsize{4.6}{5.5}\selectfont misses $\rho^{(c=+1)}$}};
+
+      \fill[openGreyFill] (\cB, \ryC) rectangle (\cB+\wB, \ryC+\rh);
+      \draw[openGreyEdge, dashed, line width=0.75pt] (\cB, \ryC) rectangle (\cB+\wB, \ryC+\rh);
+      \node[text=openGreyEdge!90!black, align=center] at (\cB+0.5*\wB, \ryC+0.405) {\fontsize{5.6}{6.5}\selectfont\textbf{?} Partial ($c{=}+1$)\\[-1.5pt]{\fontsize{4.6}{5.5}\selectfont misses $\rho^{(c=-1)}$}};
+
+      \fill[openGreyFill] (\cC, \ryC) rectangle (\cC+\wC, \ryC+\rh);
+      \draw[openGreyEdge, dashed, line width=0.75pt] (\cC, \ryC) rectangle (\cC+\wC, \ryC+\rh);
+      \node[text=openGreyEdge!90!black, align=center, font=\fontsize{5.8}{6.6}\selectfont] at (\cC+0.5*\wC, \ryC+0.405) {\textbf{?}\;\; Exact recognition \& all-weight indep.\ open};
+    \else
+      \fill[newGreenFill] (\cA, \ryC) rectangle (\cA+\wA, \ryC+\rh);
+      \fill[pattern=north east lines, pattern color=newGreenHatch] (\cA, \ryC) rectangle (\cA+\wA, \ryC+\rh);
+      \draw[newGreenEdge, line width=0.9pt] (\cA, \ryC) rectangle (\cA+\wA, \ryC+\rh);
+      \node[fill=white, fill opacity=0.96, text opacity=1, rounded corners=1.4pt, inner xsep=2.2pt, inner ysep=1.2pt, text=newGreenEdge, align=center] at (\cA+0.5*\wA, \ryC+0.405) {\fontsize{5.5}{6.4}\selectfont\textbf{NEW:} $I_p$-rank\\[-1.2pt]{\fontsize{4.6}{5.5}\selectfont misses $\rho^{(c=+1)}$}};
+
+      \fill[newGreenFill] (\cB, \ryC) rectangle (\cB+\wB, \ryC+\rh);
+      \fill[pattern=north east lines, pattern color=newGreenHatch] (\cB, \ryC) rectangle (\cB+\wB, \ryC+\rh);
+      \draw[newGreenEdge, line width=0.9pt] (\cB, \ryC) rectangle (\cB+\wB, \ryC+\rh);
+      \node[fill=white, fill opacity=0.96, text opacity=1, rounded corners=1.4pt, inner xsep=2.2pt, inner ysep=1.2pt, text=newGreenEdge, align=center] at (\cB+0.5*\wB, \ryC+0.405) {\fontsize{5.5}{6.4}\selectfont\textbf{NEW:} $I_q$-rank\\[-1.2pt]{\fontsize{4.6}{5.5}\selectfont misses $\rho^{(c=-1)}$}};
+
+      \fill[newGreenFill] (\cC, \ryC) rectangle (\cC+\wC, \ryC+\rh);
+      \fill[pattern=north east lines, pattern color=newGreenHatch] (\cC, \ryC) rectangle (\cC+\wC, \ryC+\rh);
+      \draw[newGreenEdge, line width=0.95pt] (\cC, \ryC) rectangle (\cC+\wC, \ryC+\rh);
+      \node[fill=white, fill opacity=0.96, text opacity=1, rounded corners=1.4pt, inner xsep=2.4pt, inner ysep=1.1pt, text=newGreenEdge, align=center] at (\cC+0.5*\wC, \ryC+0.405) {\fontsize{4.45}{5.4}\selectfont\textbf{NEW: EXACT} ($Z(F),Z(K)$ dep.\ $\iff \zeta_F{\equiv}\zeta_K$)\\[-0.5pt]{\fontsize{4.35}{5.2}\selectfont All $\zeta_F(n)$ ($n \ge 2$) \& $\operatorname{Reg}(F)$ indep.\ over $\overline{\mathbb{Q}}(\pi)$}};
+    \fi
+
+    \ifnum#2=0
+      \fill[openGreyFill] (\cA, \ryD) rectangle (\cB+\wB, \ryD+\rh);
+      \draw[openGreyEdge, dashed, line width=0.75pt] (\cA, \ryD) rectangle (\cB+\wB, \ryD+\rh);
+      \node[text=openGreyEdge!90!black, align=center] at ({0.5*(\cA+\cB+\wB)}, \ryD+0.405) {\fontsize{5.5}{6.4}\selectfont\textbf{?} Single-parity ideals \& orbit ranks open\\[-1.2pt]{\fontsize{4.3}{5.1}\selectfont (Prior: function ideal [Nic01, CN19]; $p$-adic $s{=}1$ [OAI-Leo])}};
+
+      \fill[openGreyFill] (\cC, \ryD) rectangle (\cC+\wC, \ryD+\rh);
+      \draw[openGreyEdge, dashed, line width=0.75pt] (\cC, \ryD) rectangle (\cC+\wC, \ryD+\rh);
+      \node[text=openGreyEdge!90!black, align=center, font=\fontsize{5.7}{6.6}\selectfont] at (\cC+0.5*\wC, \ryD+0.405) {\textbf{?}\;\; Exact numerical ideal $I_{\overline{\mathbb{Q}}(\pi)}(Z(F_j))$ open};
+    \else
+      \fill[newGreenFill] (\cA, \ryD) rectangle (\cB+\wB, \ryD+\rh);
+      \fill[pattern=north east lines, pattern color=newGreenHatch] (\cA, \ryD) rectangle (\cB+\wB, \ryD+\rh);
+      \draw[newGreenEdge, line width=0.9pt] (\cA, \ryD) rectangle (\cB+\wB, \ryD+\rh);
+      \node[fill=white, fill opacity=0.96, text opacity=1, rounded corners=1.4pt, inner xsep=2.4pt, inner ysep=1.1pt, text=newGreenEdge, align=center] at ({0.5*(\cA+\cB+\wB)}, \ryD+0.405) {\fontsize{5.3}{6.2}\selectfont\textbf{NEW (Thm.\ 1.1(1),(4)):} Ideal \& $I_n$-orbit rank\\[-0.6pt]{\fontsize{4.45}{5.3}\selectfont $\operatorname{Reg}(F_j)$ linearly disjoint from all $n \ge 2$}};
+
+      \fill[newGreenFill] (\cC, \ryD) rectangle (\cC+\wC, \ryD+\rh);
+      \fill[pattern=north east lines, pattern color=newGreenHatch] (\cC, \ryD) rectangle (\cC+\wC, \ryD+\rh);
+      \draw[newGreenEdge, line width=0.95pt] (\cC, \ryD) rectangle (\cC+\wC, \ryD+\rh);
+      \node[fill=white, fill opacity=0.96, text opacity=1, rounded corners=1.4pt, inner xsep=2.2pt, inner ysep=1.1pt, text=newGreenEdge, align=center] at (\cC+0.5*\wC, \ryD+0.405) {\fontsize{4.65}{5.6}\selectfont\textbf{NEW (Thm.\ 1.1):} $I_{\overline{\mathbb{Q}}(\pi)}(Z(F_j)) = I_{\overline{\mathbb{Q}}(\pi)}(\zeta_{F_j}(s))$\\[-0.4pt]{\fontsize{4.45}{5.3}\selectfont Subfield trdeg $= \#\{\text{conj.\ classes of cyclic } H \le G\}$}};
+    \fi
+
+    \node[anchor=north, align=center] at (\cA+0.5*\wA, -0.08) {\fontsize{6.2}{7.0}\selectfont\textbf{Even $s = p$ ($p \ge 2$)}\\[-2pt]{\fontsize{4.9}{5.6}\selectfont\color{black!65}($s_p = -1$, sees $I_p$)}};
+    \node[anchor=north, align=center] at (\cB+0.5*\wB, -0.08) {\fontsize{6.2}{7.0}\selectfont\textbf{Odd $s = q$ ($q \ge 3$)}\\[-2pt]{\fontsize{4.9}{5.6}\selectfont\color{black!65}($s_q = +1$, sees $I_q$)}};
+    \node[anchor=north, align=center] at (\cC+0.5*\wC, -0.08) {\fontsize{6.2}{7.0}\selectfont\textbf{Two-Value Product $Z_{p,q}(F) = \zeta_F(p)\zeta_F(q)$}\\[0.5pt]{\fontsize{4.9}{5.6}\selectfont\color{black!65}(e.g.\ $Z(F) = \zeta_F(2)\zeta_F(3)$; sees $I_p \cup I_q = \widehat{G}$)}};
+  \end{scope}
+}
+
+\node[anchor=south, font=\footnotesize] at (4.65, 9.86) {\textbf{BEFORE}\;\;{\scriptsize (All-prime / Gassmann characterization; single parities have universal blind spots)}};
+\drawZetaGrid{5.90}{0}
+
+\draw[-{Stealth[length=3.2mm,width=2.4mm]}, line width=1.8pt, newGreenEdge]
+  (4.65, 5.04) -- (4.65, 4.34)
+  node[midway, right=6pt, font=\footnotesize\bfseries, text=newGreenEdge] {Theorem 1.1 (This Paper, via [Goe26a])};
+
+\node[anchor=south, font=\footnotesize] at (4.65, 3.92) {\textbf{AFTER}\;\;{\scriptsize (Opposite-parity product $Z_{p,q}(F)$ eliminates both blind spots and matches the full analytic ideal)}};
+\drawZetaGrid{0.0}{1}
+
+\begin{scope}[yshift=-1.34cm]
+  \coordinate (L1s) at (-2.40, 0.14);
+  \fill[newGreenFill] ($(L1s)+(0,-0.12)$) rectangle ($(L1s)+(0.40,0.12)$);
+  \fill[pattern=north east lines, pattern color=newGreenHatch] ($(L1s)+(0,-0.12)$) rectangle ($(L1s)+(0.40,0.12)$);
+  \draw[newGreenEdge, line width=0.9pt] ($(L1s)+(0,-0.12)$) rectangle ($(L1s)+(0.40,0.12)$);
+  \node[anchor=west, font=\fontsize{6.5}{7.5}\selectfont] (L1t) at ($(L1s)+(0.46,0)$) {\textbf{NEW in this paper (Thm.\ 1.1)}};
+
+  \coordinate (L2s) at ($(L1t.east)+(0.46,0)$);
+  \fill[blindRedFill] ($(L2s)+(0,-0.12)$) rectangle ($(L2s)+(0.40,0.12)$);
+  \fill[pattern=dots, pattern color=blindRedEdge!45] ($(L2s)+(0,-0.12)$) rectangle ($(L2s)+(0.40,0.12)$);
+  \draw[blindRedEdge, line width=0.8pt] ($(L2s)+(0,-0.12)$) rectangle ($(L2s)+(0.40,0.12)$);
+  \node[anchor=west, font=\fontsize{6.5}{7.5}\selectfont] (L2t) at ($(L2s)+(0.46,0)$) {Single-parity blind spot (Thm.\ 1.1(2c))};
+
+  \coordinate (L3s) at ($(L2t.east)+(0.46,0)$);
+  \fill[openGreyFill] ($(L3s)+(0,-0.12)$) rectangle ($(L3s)+(0.40,0.12)$);
+  \draw[openGreyEdge, dashed, line width=0.75pt] ($(L3s)+(0,-0.12)$) rectangle ($(L3s)+(0.40,0.12)$);
+  \node[anchor=west, font=\fontsize{6.5}{7.5}\selectfont] (L3t) at ($(L3s)+(0.46,0)$) {Open (\textbf{?}) before this paper};
+\end{scope}
+
+\end{tikzpicture}
+\caption{Recognition of arithmetical equivalence and Dedekind zeta relation ideals. Top (Before): arithmetical equivalence $\zeta_F(s) \equiv \zeta_K(s)$ is characterized classically by prime-splitting data over all primes or Gassmann's condition~\cite{Gas26,Per77}; single-parity integer values leave universal blind spots (even values for totally real fields; odd values for imaginary quadratic fields); linear independence of $s = 1$ residues was known only for totally real fields conditionally on WSC~\cite{Cru25}. Bottom (After, Theorem~\ref{thm:main-two-value}): for any opposite-parity $p, q \ge 2$ (e.g., $Z(F) = \zeta_F(2)\zeta_F(3)$), opposite-parity eigenspaces cover every irreducible $\rho \in \widehat{G}$ ($I_p \cup I_q = \widehat{G}$), forcing exact equality of the polynomial relation ideal of $(Z_{p,q}(F_1), \dots, Z_{p,q}(F_r))$ over $\Qbar(\pi)$ with the binomial relation ideal of $(\zeta_{F_1}(s), \dots, \zeta_{F_r}(s))$.}
+\label{fig:two-value-landscape}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.46\textwidth}>{\raggedright\arraybackslash}p{0.48\textwidth}@{}}
+\toprule
+\textbf{Best result before this paper} & \textbf{New result (this paper)} \\
+\midrule
+Arithmetical equivalence $\zeta_F(s) \equiv \zeta_K(s)$ is characterized classically by prime-splitting data over all primes or Gassmann's condition~\cite{Gas26,Per77}; no finite set of integer zeta values was known to recognize $\zeta_F(s)$ even up to algebraic dependence. &
+\textbf{Exact two-value recognition via $Z_{p,q}(F) = \zeta_F(p)\zeta_F(q)$} ($p, q \ge 2$ opposite parity, e.g.\ $Z(F) = \zeta_F(2)\zeta_F(3)$): $I_{\Qbar(\pi)}(Z_{p,q}(F_j)) = I_{\Qbar(\pi)}(\zeta_{F_j}(s))$ identically; mere algebraic dependence of $Z_{p,q}(F), Z_{p,q}(K)$ over $\Qbar(\pi)$ forces $\zeta_F(s) \equiv \zeta_K(s)$ (Theorem~\ref{thm:main-two-value}(2)). \\
+\addlinespace[4pt]
+Under WSC, the preprint of Cruz~\cite{Cru25} proved $\Qbar$-linear independence of $\Res_{s=1}\zeta_F(s)$ for totally real non-arithmetically-equivalent fields; preprint~\cite{OAI-Leo} factored weight-$1$ $p$-adic regulators; preprint~\cite{OAI-OZ} handled $\zeta(2k+1)$ over $\QQ$ only. &
+\textbf{Joint algebraic independence of equivariant Artin--Borel determinants} over $\Qbar(\pi)$ (Theorem~\ref{thm:wedderburn-factorization}, upgrading classical equivariant factorizations \cite{Sta75,Tat84,Gro05}): exact multi-weight transcendence degrees and binomial ideals, linear disjointness of $s = 1$ regulators from $n \ge 2$, all-weight independence per field, $\Qbar(\pi)$-linear independence of $\{1, Z_{p,q}(F_j)\}$ for pairwise non-arithmetically-equivalent fields of all signatures, and tower independence under normal-closure separation (Theorem~\ref{thm:main-two-value}, Corollary~\ref{cor:linear-tower}, Proposition~\ref{prop:a4-sharpness}). \\
+\bottomrule
+\end{tabular}
+\vspace{0.4em}
+\caption{Summary of results compared with prior work.}
+\label{tab:before-after}
+\end{table}
+
+In our companion preprint~\cite{Goe26a}, building on the preprints on motivic universality~\cite{KRS26a,KRS26b,CMRR,Gon19}, the period orbit bound preprint~\cite{OAI-Mon}, and the $p$-adic \'etale realization preprint~\cite{OAI-OZ}, we proved Grothendieck's period conjecture for the category $\MTM_{\QQ}(L)$ of rational mixed Tate motives over every number field $L \subset \CC$, together with joint algebraic independence over $\Qbar(\pi)$ of independent $\Ext^1$ extension periods across all Tate indices $n \ge 1$~\cite[Theorem~1.1 and Corollary~1.3]{Goe26a}. In this paper we apply~\cite[Corollary~1.3]{Goe26a} directly---using no additional unrefereed preprint input---to develop an archimedean, all-weight analogue of the $p$-adic weight-$1$ regulator block factorization of~\cite{OAI-Leo}, resolve the polynomial relation ideals among all integer Dedekind zeta values and the transcendence degrees of Dirichlet regulators, and prove that the single two-value product $Z(F) = \zeta_F(2)\zeta_F(3)$ (or $Z_{p,q}(F) = \zeta_F(p)\zeta_F(q)$ for any opposite-parity integers $p, q \ge 2$) recognizes arithmetical equivalence completely (Figure~\ref{fig:two-value-landscape}, Table~\ref{tab:before-after}).
+
+To state our main theorems precisely, let $F_1, \dots, F_r$ be any finite collection of number fields contained in a finite Galois extension $L/\QQ$ with complex embedding $\iota_0 : L \hookrightarrow \Qbar \subset \CC$, Galois group $G := \Gal(L/\QQ)$, subgroups $H_j := \Gal(L/F_j)$, and complex conjugation $c \in G$ induced by $\iota_0$. Let $\widehat{G}$ denote a set of representatives for the isomorphism classes of irreducible representations of $G$ over $\Qbar$. For each integer $n \ge 1$, set $s_n := (-1)^{n-1}$ (so $s_n = +1$ for odd $n$ and $s_n = -1$ for even $n$), and for each $\rho \in \widehat{G}$ set
+\begin{equation}
+\label{eq:mult-def}
+  m_{n,\rho} \;:=\; \dim_{\Qbar} \rho^{(c = s_n)} \quad (n \ge 2),
+  \qquad
+  m_{1,\rho} \;:=\;
+  \begin{cases}
+    0 & \text{if } \rho = \one, \\
+    \dim_{\Qbar} \rho^{(c = +1)} & \text{if } \rho \neq \one,
+  \end{cases}
+\end{equation}
+and $I_n := \{\rho \in \widehat{G} : m_{n,\rho} > 0\}$. For a number field $F$ of signature $(r_1(F), r_2(F))$, write
+\[
+  d_n(F) \;:=\; \dim_{\QQ} K_{2n-1}(F)_{\QQ} \;=\;
+  \begin{cases}
+    r_1(F) + r_2(F) & \text{if } n \ge 3 \text{ is odd}, \\
+    r_2(F) & \text{if } n \ge 2 \text{ is even}.
+  \end{cases}
+\]
+
+\begin{theorem}[Dedekind Zeta Relation Ideals, Two-Value Recognition, and All-Weight Independence]
+\label{thm:main-two-value}
+Building on Grothendieck's period conjecture for rational mixed Tate motives over number fields~\cite[Theorem~1.1 and Corollary~1.3]{Goe26a} \textup{(which rests on inputs~\textbf{M1}, \textbf{P1}, and \textbf{R1} in Table~\ref{tab:provenance})}, let $F_1, \dots, F_r$ be any finite collection of number fields inside a finite Galois extension $L/\QQ$ with $G = \Gal(L/\QQ)$ and $H_j = \Gal(L/F_j)$.
+\begin{enumerate}
+\item \textup{(Multi-weight transcendence degree and binomial relation ideal.)} For any finite set of pairs $\calP \subset \{1, \dots, r\} \times \ZZ_{\ge 2}$ with weight support $S := \{n : \exists j,\, (j,n) \in \calP\}$,
+\begin{equation}
+\label{eq:multi-trdeg}
+  \trdeg_{\Qbar(\pi)} \Qbar\bigl(\pi,\; \{\zeta_{F_j}(n) : (j,n) \in \calP\}\bigr)
+  \;=\;
+  \sum_{n \in S} \rank_{\QQ}\bigl\{\, (\dim \rho^{H_j})_{\rho \in I_n} \;:\; (j,n) \in \calP \,\bigr\}.
+\end{equation}
+With the scalar prefactors $a_{F_j, n} \in \frac{\pi^{n([F_j:\QQ]-d_n(F_j))}}{\sqrt{|\Delta_{F_j}|}}\QQ^\times \subset \Qbar(\pi)^\times$ of Theorem~\ref{thm:wedderburn-factorization}, the polynomial relation ideal over $\Qbar(\pi)$ among $\{\zeta_{F_j}(n) : (j,n) \in \calP\}$ is generated by the scaled binomials
+\[
+  \prod_{(j,n) \in \calP} \bigl(a_{F_j,n}^{-1} Y_{j,n}\bigr)^{\alpha_{j,n}}
+  \;-\;
+  \prod_{(j,n) \in \calP} \bigl(a_{F_j,n}^{-1} Y_{j,n}\bigr)^{\beta_{j,n}}
+\]
+over all $\alpha, \beta \in \ZZ_{\ge 0}^{\calP}$ satisfying $\sum_{j : (j,n) \in \calP} \alpha_{j,n} \dim \rho^{H_j} = \sum_{j : (j,n) \in \calP} \beta_{j,n} \dim \rho^{H_j}$ for every $n \in S$ and $\rho \in I_n$. Moreover, the field generated by the Dirichlet regulators $\{\Reg(F_j)\}$ \textup{(equivalently $\{\Res_{s=1}\zeta_{F_j}(s)\}$)} is linearly \textup{(in particular algebraically)} disjoint over $\Qbar(\pi)$ from the field generated by $\{\zeta_{F_j}(n) : 1 \le j \le r,\ n \ge 2\}$, with weight-$1$ transcendence degree over $\Qbar(\pi)$ equal to $\rank_{\QQ}\{(\dim \rho^{H_j})_{\rho \in I_1} : 1 \le j \le r\}$.
+
+\item \textup{(Exact two-value recognition of arithmetical equivalence and exact relation ideal.)} Fix any two integers $p, q \ge 2$ of opposite parity---in particular $(p, q) = (2, 3)$---and set
+\[
+  Z_{p,q}(F) \;:=\; \zeta_F(p)\,\zeta_F(q) \in \RR_{>0},
+  \qquad
+  Z(F) \;:=\; Z_{2,3}(F) \;=\; \zeta_F(2)\,\zeta_F(3).
+\]
+Then:
+\begin{enumerate}
+\item[(a)] \textup{(Exact equality of polynomial relation ideals.)} The ideal of polynomial relations over $\Qbar(\pi)$ among the real numbers $(Z_{p,q}(F_1), \dots, Z_{p,q}(F_r))$ is \emph{identically equal} to the ideal of polynomial relations among the Dedekind zeta functions $(\zeta_{F_1}(s), \dots, \zeta_{F_r}(s))$:
+\begin{equation}
+\label{eq:ideal-equality}
+  I_{\Qbar(\pi)}\bigl(Z_{p,q}(F_1), \dots, Z_{p,q}(F_r)\bigr)
+  =
+  I_{\Qbar(\pi)}\bigl(\zeta_{F_1}(s), \dots, \zeta_{F_r}(s)\bigr)
+  =
+  \Bigl\langle Y^\alpha - Y^\beta : \prod_{j=1}^r \zeta_{F_j}(s)^{\alpha_j} = \prod_{j=1}^r \zeta_{F_j}(s)^{\beta_j} \Bigr\rangle.
+\end{equation}
+In particular,
+\begin{equation}
+\label{eq:two-val-trdeg}
+  \trdeg_{\Qbar(\pi)} \Qbar\bigl(\pi,\; Z_{p,q}(F_1), \dots, Z_{p,q}(F_r)\bigr)
+  \;=\;
+  \rank_{\QQ}\bigl\{\, \Ind_{H_j}^G \one \;:\; 1 \le j \le r \,\bigr\}.
+\end{equation}
+\item[(b)] \textup{(Sharp two-field recognition criterion.)} For any two number fields $F$ and $K$, the following four conditions are equivalent:
+  \begin{itemize}
+  \item[(i)] $F$ and $K$ are arithmetically equivalent, i.e., $\zeta_F(s) \equiv \zeta_K(s)$;
+  \item[(ii)] $Z_{p,q}(F) = Z_{p,q}(K)$;
+  \item[(iii)] $Z_{p,q}(F) / Z_{p,q}(K)$ is algebraic over $\Qbar(\pi)$;
+  \item[(iv)] $Z_{p,q}(F)$ and $Z_{p,q}(K)$ are algebraically dependent over $\Qbar(\pi)$.
+  \end{itemize}
+\item[(c)] \textup{(Necessity of both parities.)} No single parity suffices for the ratio or algebraic-dependence criteria: for any totally real $F \neq \QQ$, $\zeta_F(2k)/\zeta_{\QQ}(2k) \in \Qbar(\pi)^\times$ for all $k \ge 1$; for any imaginary quadratic $F$, $\zeta_F(2k+1)/\zeta_{\QQ}(2k+1) \in \Qbar(\pi)^\times$ for all $k \ge 1$.
+\end{enumerate}
+
+\item \textup{(All-weight algebraic independence per number field.)} For every number field $F$ of signature $(r_1, r_2)$, the set
+\[
+  \{\pi\} \;\cup\; \bigl\{\, \zeta_F(n) \;:\; n \ge 2,\ d_n(F) > 0 \,\bigr\}
+  \;\cup\;
+  \begin{cases}
+    \{\Reg(F)\} & \text{if } r_1 + r_2 > 1, \\
+    \emptyset & \text{if } r_1 + r_2 = 1
+  \end{cases}
+\]
+is algebraically independent over $\Qbar$. Explicitly, if $F$ is totally real, then $\{\pi, \zeta_F(3), \zeta_F(5), \dots\}$ \textup{(together with $\Reg(F)$ when $[F:\QQ] > 1$)} is algebraically independent over $\Qbar$; if $r_2 > 0$, then all values $\{\pi, \zeta_F(2), \zeta_F(3), \zeta_F(4), \dots\}$ \textup{(together with $\Reg(F)$ when $r_1 + r_2 > 1$)} are algebraically independent over $\Qbar$.
+
+\item \textup{(All-subfields rank formula for a Galois extension.)} For a fixed finite Galois extension $L/\QQ$ with $G = \Gal(L/\QQ)$:
+\begin{itemize}
+\item for every $n \ge 2$, $\trdeg_{\Qbar(\pi)} \Qbar(\pi, \{\zeta_{L^H}(n) : H \le G\})$ equals the number of $\Gal(\Qbar/\QQ)$-orbits in $I_n$, attained already by cyclic subgroups $H \le G$;
+\item for any opposite-parity integers $p, q \ge 2$, $\trdeg_{\Qbar(\pi)} \Qbar(\pi, \{Z_{p,q}(L^H) : H \le G\})$ equals the number of conjugacy classes of cyclic subgroups of $G$, attained already by cyclic subgroups $H \le G$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{remark*}[Concrete specializations of Theorem~\ref{thm:main-two-value}(3)]
+Theorem~\ref{thm:main-two-value}(3) immediately recovers and extends several landmark transcendence statements over $\Qbar$: for $F = \QQ$ it yields algebraic independence of $\{\pi, \zeta(3), \zeta(5), \dots\}$ over $\Qbar$ (cf.~\cite[Theorem~1.2]{Bro12} and~\cite{OAI-OZ} over $\QQ$); for $F = \QQ(i)$, since $\zeta_{\QQ(i)}(2) = \frac{\pi^2}{6}\mathrm{Cat}$, it gives algebraic independence of $\pi$, Catalan's constant $\mathrm{Cat}$, and all higher $\zeta_{\QQ(i)}(n)$ ($n \ge 3$); and for a real quadratic field $F$ with fundamental unit $\varepsilon > 1$, it gives joint algebraic independence of $\{\pi, \log\varepsilon, \zeta_F(3), \zeta_F(5), \dots\}$ over $\Qbar$ (where the weight-$1$ regulator $\Reg(F) = \log\varepsilon$ rests on the weight-$1$ case of~\cite[Corollary~1.3]{Goe26a}).
+\end{remark*}
+
+The algebraic engine behind Theorem~\ref{thm:main-two-value} is a Wedderburn splitting over $\Qbar$ of the Galois-equivariant Borel and Dirichlet regulator endomorphisms $T_n \in \End_{\RR[G]}(W_n \otimes_{\QQ} \RR)$ constructed in Section~\ref{sec:wedderburn}, producing canonical \emph{generic Artin--Borel block determinants} $D_{n,\rho} := \det(X_{n,\rho}) \in \CC$ for every $n \ge 1$ and $\rho \in I_n$. While equivariant regulator factorizations of the form~\eqref{eq:subfield-zeta}--\eqref{eq:subfield-reg} are classical in the literature on Stark's and Gross's conjectures~\cite{Sta75,Tat84,Gro05}, the new input here is the \emph{joint algebraic independence} of all block determinants across weights and irreducibles in Theorem~\ref{thm:wedderburn-factorization}(1), deduced from~\cite[Corollary~1.3]{Goe26a}.
+
+\begin{theorem}[Generic Artin--Borel Factorization]
+\label{thm:wedderburn-factorization}
+Let $L/\QQ$ be a finite Galois extension with $G = \Gal(L/\QQ)$, and build on~\cite[Corollary~1.3]{Goe26a} for $\MTM_{\QQ}(L)$. Then:
+\begin{enumerate}
+\item \textup{(Joint algebraic independence across all weights and irreducibles.)} For any finite set $S \subset \ZZ_{\ge 1}$, the complex numbers $\{D_{n,\rho} : n \in S,\ \rho \in I_n\}$ are algebraically independent over $\Qbar(\pi)$. In particular, every $D_{n,\rho}$ is nonzero, and non-self-dual conjugate irreducibles $\rho \not\cong \bar{\rho}$ yield algebraically independent determinants $D_{n,\rho}$ and $D_{n,\bar{\rho}}$.
+\item \textup{(Exact subfield product formulas.)} For every subgroup $H \le G$ with fixed field $F = L^H$ and every integer $n \ge 2$,
+\begin{equation}
+\label{eq:subfield-zeta}
+  \zeta_F(n) \;=\; a_{F,n} \prod_{\rho \in I_n} D_{n,\rho}^{\,\dim \rho^H},
+  \qquad
+  a_{F,n} \in \frac{\pi^{n([F:\QQ] - d_n(F))}}{\sqrt{|\Delta_F|}}\,\QQ^\times \subset \Qbar(\pi)^\times,
+\end{equation}
+and for $n = 1$,
+\begin{equation}
+\label{eq:subfield-reg}
+  \Reg(F) \;=\; b_F \prod_{\rho \in I_1} D_{1,\rho}^{\,\dim \rho^H},
+  \qquad
+  b_F \in \QQ^\times,
+\end{equation}
+with $\Res_{s=1}\zeta_F(s) \in \frac{\pi^{r_2(F)}}{\sqrt{|\Delta_F|}}\QQ^\times \cdot \Reg(F) \subset \Qbar(\pi)^\times \cdot \Reg(F)$.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:main-two-value} immediately yields linear independence of distinct $Z_{p,q}(F)$ over $\Qbar(\pi)$ and algebraic independence along normal-closure-separated families (including all strict Galois towers).
+
+\begin{corollary}[Linear Independence and Normal-Closure-Separated Towers]
+\label{cor:linear-tower}
+Fix any two integers $p, q \ge 2$ of opposite parity, and build on~\cite[Theorem~1.1 and Corollary~1.3]{Goe26a} \textup{(inputs~\textbf{M1}, \textbf{P1}, and \textbf{R1} in Table~\ref{tab:provenance})}.
+\begin{enumerate}
+\item \textup{(Linear independence over $\Qbar(\pi)$.)} For any finite collection of number fields $F_1, \dots, F_r$ with pairwise distinct Dedekind zeta functions \textup{($\zeta_{F_i}(s) \not\equiv \zeta_{F_j}(s)$ for $i \neq j$)}, the set
+\[
+  \bigl\{\, 1,\; Z_{p,q}(F_1),\; \dots,\; Z_{p,q}(F_r) \,\bigr\}
+\]
+is linearly independent over $\Qbar(\pi)$. In particular, for pairwise non-arithmetically-equivalent totally real number fields $F_1, \dots, F_r$ and any odd $q \ge 3$, $\{1, \zeta_{F_1}(q), \dots, \zeta_{F_r}(q)\}$ is linearly independent over $\Qbar(\pi)$.
+\item \textup{(Galois fields and normal-closure-separated families.)} For any two Galois number fields $F, K/\QQ$, the numbers $Z_{p,q}(F)$ and $Z_{p,q}(K)$ are algebraically independent over $\Qbar(\pi)$ if and only if $F \neq K$. More generally, let $F_1, \dots, F_r$ be any finite family of number fields \textup{(not necessarily Galois)} admitting an ordering such that for each $1 \le j \le r$, $F_j$ is not contained in the Galois closure $N_{j-1}$ of $F_1 \cdots F_{j-1}$ \textup{(with $N_0 := \QQ$; this includes every strictly nested tower $\QQ \subsetneq F_1 \subsetneq \cdots \subsetneq F_r$ of fields Galois over $\QQ$)}. Then the $r + 1$ numbers
+\[
+  Z_{p,q}(\QQ),\; Z_{p,q}(F_1),\; \dots,\; Z_{p,q}(F_r)
+\]
+are algebraically independent over $\Qbar(\pi)$.
+\end{enumerate}
+\end{corollary}
+
+The normal-closure hypothesis in Corollary~\ref{cor:linear-tower}(2) cannot be weakened to step-by-step normality: even a strictly nested tower in which every individual step is Galois over the preceding field can fail to produce algebraically independent values $Z_{p,q}(F_j)$.
+
+\begin{proposition}[Failure of Step-by-Step Normal Towers via $A_4$]
+\label{prop:a4-sharpness}
+There exists a strictly nested tower of number fields $\QQ \subsetneq F_1 \subsetneq F_2 \subsetneq F_3 = L$ in which each extension $F_1/\QQ$, $F_2/F_1$, and $F_3/F_2$ is Galois \textup{(with $\Gal(L/\QQ) \cong A_4$)}, yet the permutation characters $\theta_j := \Ind_{\Gal(L/F_j)}^{\Gal(L/\QQ)} \one$ satisfy $3\theta_2 = 2\theta_1 + \theta_3$ and consequently
+\begin{equation}
+\label{eq:a4-relation}
+  Z_{p,q}(F_2)^3 \;=\; Z_{p,q}(F_1)^2\, Z_{p,q}(L)
+\end{equation}
+for every pair of integers $p, q \ge 2$ \textup{(explicitly realized by $F_1 = \QQ(\zeta_7 + \zeta_7^{-1})$, $F_2 = F_1(\sqrt{u_1}) = \QQ(\sqrt{u_1})$, and $L = F_1(\sqrt{u_1}, \sqrt{u_2}, \sqrt{u_3})$ for the three conjugates $u_1, u_2, u_3$ of $u := \zeta_7 + \zeta_7^{-1}$, where the normal closure of $F_2$ already equals $L$)}.
+\end{proposition}
+
+\subsection{Cited recent preprints}
+\label{subsec:provenance}
+
+This paper depends on a single companion preprint~\cite{Goe26a}---specifically~\cite[Theorem~1.1 and Corollary~1.3]{Goe26a}, which proves Grothendieck's period conjecture for $\MTM_{\QQ}(L)$ and joint algebraic independence of independent extension periods over $\Qbar(\pi)$ for every number field $L \subset \CC$. As documented in~\cite[\S1.1 and Table~2]{Goe26a}, those results build on three groups of unrefereed preprints (\textbf{M1}, \textbf{P1}, \textbf{R1} in Table~\ref{tab:provenance}). No additional unrefereed preprint theorem is used in this paper. The December~2026 preprint~\cite{OAI-Leo} is cited solely as structural inspiration for the weight-$1$ regulator block factorization, and~\cite{Cru25,Kom26} are cited purely as recent literature context.
+
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.22}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}@{}}
+\toprule
+\textbf{Input} & \textbf{Cited preprints} & \textbf{Used in} & \textbf{Role} \\
+\midrule
+\textbf{Companion} & Goel, \emph{Grothendieck's (1966) Period Conjecture Holds for Mixed Tate Motives over Every Number Field}~\cite[Thm.~1.1, Cor.~1.3]{Goe26a} & \S\ref{sec:carlson-borel} (Prop.~\ref{prop:joint-eigenspace}), hence \S\ref{sec:wedderburn}--\S\ref{sec:main-proofs} & Joint algebraic independence over $\Qbar(\pi)$ of independent mixed Tate extension periods across all Tate indices $n \ge 1$ over any Galois number field $L$. \\
+\addlinespace[3pt]
+\textbf{M1, P1, R1} & Inherited via~\cite{Goe26a}: motivic universality~\cite{KRS26a,KRS26b,CMRR,Gon19} (\textbf{M1}), period orbit bound~\cite[Thm.~7.3, \S8.1]{OAI-Mon} (\textbf{P1}), and $p$-adic \'etale compatibility~\cite[Lem.~3.1, Prop.~3.2, Lem.~3.3, \S4, App.~A]{OAI-OZ} (\textbf{R1}) & Indirectly via~\cite{Goe26a} & Establish~\cite[Thm.~1.1 and Cor.~1.3]{Goe26a}; no other unrefereed preprint input is invoked in this paper. \\
+\bottomrule
+\end{tabular}
+\vspace{0.4em}
+\caption{External unrefereed preprints used as inputs (full archive identifiers and repository links appear in the References).}
+\label{tab:provenance}
+\end{table}
+
+\subsection{Conventions and outline}
+\label{subsec:outline}
+
+Throughout, we match the weight and fiber-functor conventions of~\cite[\S1.2]{Goe26a}: $\QQ(n) \in \MTM_{\QQ}(L)$ has motivic weight $-2n$, Hodge type $(-n, -n)$, and Tate index $n$, with Betti normalization $e_{\QQ(n),B} = (2\pi i)^n$ so that the Betti-to-de~Rham comparison satisfies $P_{\QQ(n)}(e_{\QQ(n),B}) = (2\pi i)^n e_{\QQ(n),\dR}$. For a finite Galois extension $L/\QQ$ with $G = \Gal(L/\QQ)$, all $\QQ[G]$-modules are left modules. We write $a \sim_{\QQ^\times} b$ to mean $a/b \in \QQ^\times$.
+
+Section~\ref{sec:carlson-borel} establishes complex-conjugation equivariance of Carlson extension periods, verifies the exact Borel--Beilinson--Zagier regulator normalization for $\zeta_F(n)$, and deduces joint algebraic independence of eigenspace regulator coordinates over $\Qbar(\pi)$ from~\cite[Corollary~1.3]{Goe26a}. Section~\ref{sec:wedderburn} carries out Frobenius reciprocity and Wedderburn splitting over $\Qbar$ to prove Theorem~\ref{thm:wedderburn-factorization}. Section~\ref{sec:main-proofs} proves the binomial ideal theorem for Dedekind zeta functions on $\RePart(s) > 1$ and proves Theorem~\ref{thm:main-two-value} and Corollary~\ref{cor:linear-tower}. Section~\ref{sec:examples} proves Proposition~\ref{prop:a4-sharpness} (the $A_4$ tower counterexample) and works through key structural edge cases. Section~\ref{sec:discussion} discusses effectiveness, single-value equality, and Artin $L$-value identification.
+
+\section{Complex-conjugation projection and exact Borel normalization}
+\label{sec:carlson-borel}
+
+Fix a finite Galois extension $L/\QQ$ equipped with an embedding $\iota_0 : L \hookrightarrow \Qbar \subset \CC$, set $G := \Gal(L/\QQ)$, and let $c \in G$ be the complex conjugation induced by $\iota_0$, so that $\iota_0(c(a)) = \overline{\iota_0(a)}$ for all $a \in L$. (If $L$ is totally real, then $c = 1$; otherwise $c$ has order~$2$.) Put $C := \langle c \rangle \le G$.
+
+For each integer $n \ge 2$, write $s_n := (-1)^{n-1} \in \{+1, -1\}$ and
+\[
+  E_n(L) \;:=\; \Ext^1_{\MTM_{\QQ}(L)}\bigl(\QQ(0), \QQ(n)\bigr) \;\cong\; K_{2n-1}(L) \otimes_{\ZZ} \QQ,
+\]
+using the canonical $G$-equivariant identification with rational algebraic $K$-theory~\cite[(1.6.11)]{DG05}, where $G$ acts on the left by covariant functoriality $g \cdot x := g_*(x)$. In weight $n = 1$, set $s_1 := +1$ and
+\[
+  E_1(L) \;:=\; \calO_L^\times \otimes_{\ZZ} \QQ \;\hookrightarrow\; L^\times \otimes_{\ZZ} \QQ \;\cong\; \Ext^1_{\MTM_{\QQ}(L)}\bigl(\QQ(0), \QQ(1)\bigr).
+\]
+When $L$ is fixed, we abbreviate $E_n := E_n(L)$.
+
+\subsection{Carlson extension periods and conjugation equivariance}
+\label{subsec:carlson}
+
+For any $n \ge 1$ and $x \in E_n$, represent $x$ by a $2$-step mixed Tate extension
+\[
+  0 \longrightarrow \QQ(n) \longrightarrow M_x \longrightarrow \QQ(0) \longrightarrow 0
+\]
+in $\MTM_{\QQ}(L)$. Via the canonical rational graded fiber functor $\omega$ and~\cite[Proposition~2.10]{DG05}, identify $M_{x,\dR} \cong \omega(M_x) \otimes_{\QQ} L$, with canonical basis vector $e_n^{\dR} \in \omega(\QQ(n))$ and the unique Hodge lift $\tilde{e}_0^{\dR} \in \Fil^0 M_{x,\dR}$ of $1 \in \QQ(0)_{\dR}$ (which lies in $\omega(M_x)$ because $\Fil^0 \QQ(n)_{\dR} = 0$ for $n \ge 1$). In the Betti realization at $\iota_0$, take $\QQ(n)_B = (2\pi i)^n \QQ \subset \CC$ with $\QQ$-basis $e_n^B := (2\pi i)^n$, so that the Betti-to-de~Rham comparison $P_{M_x} : M_{x,B,\iota_0} \otimes_{\QQ} \CC \xrightarrow{\sim} M_{x,\dR} \otimes_{L,\iota_0} \CC$ satisfies $P_{M_x}(e_n^B) = (2\pi i)^n e_n^{\dR}$, and its inverse $\comp_{M_x} := P_{M_x}^{-1}$ satisfies $\comp_{M_x}(e_n^{\dR}) = (2\pi i)^{-n} e_n^B$.
+
+Choosing any rational Betti lift $e_0^B \in M_{x,B,\iota_0}$ of $1 \in \QQ(0)_B$, define $z(x) \in \CC$ (well-defined modulo $(2\pi i)^n \QQ$ upon shifting $e_0^B$ by $\QQ \cdot e_n^B$) by
+\begin{equation}
+\label{eq:carlson-def}
+  \comp_{M_x}(\tilde{e}_0^{\dR}) \;=\; e_0^B + \frac{z(x)}{(2\pi i)^n}\, e_n^B.
+\end{equation}
+Comparing with the convention $P_{M_x}(e_0^B) = \tilde{e}_0^{\dR} + z_{\mathrm{A}}(x)\, e_n^{\dR}$ of~\cite[Corollary~1.3]{Goe26a} on the same matched lifts $(e_0^B, \tilde{e}_0^{\dR})$, applying $P_{M_x}$ to~\eqref{eq:carlson-def} yields $\tilde{e}_0^{\dR} = \tilde{e}_0^{\dR} + (z_{\mathrm{A}}(x) + z(x)) e_n^{\dR}$, hence
+\begin{equation}
+\label{eq:sign-compat}
+  z(x) \;\equiv\; -z_{\mathrm{A}}(x) \pmod{(2\pi i)^n \QQ}.
+\end{equation}
+Thus $x \mapsto z(x) \bmod (2\pi i)^n \QQ$ is Carlson's extension invariant~\cite{Car80} $\Ext^1_{\MHS}(\QQ(0), \QQ(n)) \xrightarrow{\sim} \CC / (2\pi i)^n \QQ$.
+
+\begin{lemma}[Complex-Conjugation Equivariance and Projection]
+\label{lem:conj-equiv}
+Let $L/\QQ$ be a finite Galois extension with embedding $\iota_0 : L \hookrightarrow \CC$ and complex conjugation $c \in G = \Gal(L/\QQ)$. For every integer $n \ge 1$ and every $x \in E_n(L)$,
+\begin{equation}
+\label{eq:conj-equiv}
+  z(cx) \;\equiv\; \overline{z(x)} \pmod{(2\pi i)^n \QQ}.
+\end{equation}
+Define the projection onto the $s_n$-eigenspace of complex conjugation on $\CC$,
+\[
+  \mathrm{pr}_n(z) \;:=\; \frac{z + s_n \overline{z}}{2} \;=\;
+  \begin{cases}
+    \RePart(z) & \text{if } n \text{ is odd } (s_n = +1), \\
+    i\,\ImPart(z) & \text{if } n \text{ is even } (s_n = -1),
+  \end{cases}
+\]
+and set $\eta_n(x) := \RePart(z(x))$ if $n$ is odd and $\eta_n(x) := \ImPart(z(x))$ if $n$ is even \textup{(so $\mathrm{pr}_n(z(x)) = \eta_n(x)$ for $n$ odd and $i\,\eta_n(x)$ for $n$ even)}. Then:
+\begin{enumerate}
+\item $\mathrm{pr}_n$ vanishes identically on $(2\pi i)^n \QQ$, so $\eta_n : E_n(L) \to \RR$ is a well-defined $\QQ$-linear functional satisfying $\eta_n(cx) = s_n \eta_n(x)$ for all $x \in E_n(L)$.
+\item On the opposite eigenspace $E_n(L)^{(c = -s_n)}$, $\eta_n$ vanishes identically.
+\item On the retained eigenspace $E_n(L)^{(c = s_n)}$, for every $x \in E_n(L)^{(c = s_n)}$ there exists $r_x \in \QQ$ such that
+\begin{equation}
+\label{eq:retained-lift}
+  z(x) \;=\; \mathrm{pr}_n(z(x)) + r_x (2\pi i)^n.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $c^* M_x = M_{cx}$ be the base change of $M_x$ along $c : \Spec L \to \Spec L$. Since $\iota_0 \circ c = \overline{\iota_0}$, complex conjugation on complex points induces a $\QQ$-linear infinite Frobenius isomorphism $F_\infty : M_{x,B,\iota_0} \xrightarrow{\sim} M_{cx,B,\iota_0}$ that acts on $\QQ(1)_B = H_1(\Gm(\CC), \QQ)$ by $-1$ (reversing orientation of $S^1$), hence acts on $\QQ(n)_B$ by $F_\infty(e_n^B) = (-1)^n e_n^B$. On de~Rham realizations, the $c$-semilinear isomorphism $c_{\dR} : M_{x,\dR} \xrightarrow{\sim} M_{cx,\dR}$ preserves $\Fil^\bullet$ and fixes $1 \in \QQ(0)_{\dR}$, so $c_{\dR}(\tilde{e}_0^{\dR}(M_x)) = \tilde{e}_0^{\dR}(M_{cx})$ by uniqueness of the $\Fil^0$-lift. By functoriality of the Betti--de~Rham comparison under complex conjugation,
+\[
+  \comp_{M_{cx}} \circ (c_{\dR} \otimes \operatorname{conj}) \;=\; (F_\infty \otimes \operatorname{conj}) \circ \comp_{M_x}.
+\]
+Evaluating on $\tilde{e}_0^{\dR}(M_x)$ gives
+\[
+  \comp_{M_{cx}}\bigl(\tilde{e}_0^{\dR}(M_{cx})\bigr)
+  \;=\; F_\infty(e_0^B) + \overline{\left(\frac{z(x)}{(2\pi i)^n}\right)} F_\infty(e_n^B).
+\]
+Because $\overline{(2\pi i)^n} = (-1)^n (2\pi i)^n$ and $F_\infty(e_n^B) = (-1)^n e_n^B$, the two factors of $(-1)^n$ cancel identically:
+\[
+  \overline{\left(\frac{z(x)}{(2\pi i)^n}\right)} F_\infty(e_n^B) \;=\; \frac{\overline{z(x)}}{(2\pi i)^n}\, e_n^B.
+\]
+Since $F_\infty(e_0^B) \in M_{cx,B,\iota_0}$ is a rational Betti lift of $1 \in \QQ(0)_B$, this proves~\eqref{eq:conj-equiv}.
+
+Complex conjugation acts on $(2\pi i)^n \QQ$ by $(-1)^n = -s_n$, so $\mathrm{pr}_n((2\pi i)^n \QQ) = 0$. Hence $\eta_n$ is well-defined, and~\eqref{eq:conj-equiv} gives $\mathrm{pr}_n(z(cx)) = \mathrm{pr}_n(\overline{z(x)}) = s_n \mathrm{pr}_n(z(x))$, proving~(1) and~(2). Finally, if $x \in E_n(L)^{(c = s_n)}$, then $cx = s_n x$, so~\eqref{eq:conj-equiv} yields $\overline{z(x)} \equiv s_n z(x) \pmod{(2\pi i)^n \QQ}$, whence
+\[
+  z(x) - \mathrm{pr}_n(z(x)) \;=\; \frac{z(x) - s_n \overline{z(x)}}{2} \;\in\; \frac{1}{2}(2\pi i)^n \QQ \;=\; (2\pi i)^n \QQ,
+\]
+establishing~\eqref{eq:retained-lift}.
+\end{proof}
+
+\begin{remark}[Weight-$1$ Kummer normalization and numerical check at $L = \QQ(i)$, $n = 2, 3$]
+For $n = 1$ and $u \in \calO_L^\times$, the Kummer extension $M_u$ has Carlson period $z(u) \equiv \pm\log \iota_0(u) \pmod{2\pi i\QQ}$ with a uniform global sign independent of $u$, whence $\eta_1(u) = \RePart(z(u)) = \pm\log|\iota_0(u)|$. For higher weights, take $L = \QQ(i)$, where $\dim_{\QQ} K_{2n-1}(\QQ(i))_{\QQ} = 1$ for every $n \ge 2$ and complex conjugation $c(i) = -i$ acts by $s_n = (-1)^{n-1}$. Splitting the power series of $\Li_n(\pm i)$ into even and odd terms illustrates~\eqref{eq:conj-equiv}--\eqref{eq:retained-lift}: at $n = 2$ ($s_2 = -1$), $\Li_2(\pm i) = -\frac{\pi^2}{48} \pm i\,\mathrm{Cat}$ with $-\frac{\pi^2}{48} = \frac{1}{192}(2\pi i)^2 \in (2\pi i)^2\QQ$ and $\ImPart(\Li_2(i)) = \mathrm{Cat}$ (Catalan's constant); at $n = 3$ ($s_3 = +1$), $\Li_3(\pm i) = -\frac{3}{32}\zeta(3) \pm i\frac{\pi^3}{32}$ with $i\frac{\pi^3}{32} = -\frac{1}{256}(2\pi i)^3 \in (2\pi i)^3\QQ$ and $\RePart(\Li_3(i)) = -\frac{3}{32}\zeta(3)$.
+\end{remark}
+
+\subsection{Exact comparison with Beilinson, Borel, and Zagier regulators}
+\label{subsec:borel-norm}
+
+Let $F$ be any number field of signature $(r_1, r_2)$ ($[F:\QQ] = r_1 + 2r_2$), and let $n \ge 2$ be an integer. Choose representatives $\sigma_1, \dots, \sigma_{d_n(F)} : F \hookrightarrow \CC$ consisting of all real embeddings plus one from each conjugate pair of non-real embeddings when $n$ is odd, or one from each conjugate pair of non-real embeddings when $n$ is even. For each embedding $\sigma : F \hookrightarrow \CC$, let $\eta_{n,\sigma} : E_n(F) \to \RR$ denote the functional of Lemma~\ref{lem:conj-equiv} computed with respect to the Betti realization at $\sigma$ (equivalently, embedding $F \subset L$ inside a finite Galois extension $L/\QQ$ and picking $g \in \Gal(L/\QQ)$ with $(\iota_0 \circ g)|_F = \sigma$, one has $\eta_{n,\sigma}(x) = \eta_n(g \cdot x)$).
+
+In Deligne--Beilinson cohomology, Beilinson's regulator
+\[
+  \reg_n^{\Be} : K_{2n-1}(F)_{\QQ} \longrightarrow H^1_{\calD}\bigl(\Spec(F \otimes_{\QQ} \RR), \RR(n)\bigr) \cong \RR^{d_n(F)}
+\]
+realizes every element of $K_{2n-1}(F)_{\QQ}$ by an extension class $x \in E_n(F)$~\cite[journal p.~9 after (1.6.12)]{DG05}. At each embedding $\sigma : F \hookrightarrow \CC$, under the projection
+\[
+  \CC/(2\pi i)^n\RR \xrightarrow{\ \mathrm{pr}_n\ } (2\pi i)^{n-1}\RR \xrightarrow{\ (2\pi i)^{1-n}\ } \RR
+\]
+of~\cite[proof of Theorem~6.4.1, pp.~131--132]{HMS17}, the real Hodge class satisfies
+\[
+  \reg_{n,\sigma}^{\Be}(x) \;=\; \pm (2\pi)^{-(n-1)} \eta_{n,\sigma}(x).
+\]
+Because $\dim_{\QQ} K_{2n-1}(F)_{\QQ} = d_n(F) = \dim_{\QQ} E_n(F)$ and Beilinson's regulator is injective, any $\QQ$-basis of $K_{2n-1}(F)_{\QQ}$ lifts to a $\QQ$-basis of $E_n(F)$, and changing $\QQ$-basis alters the regulator determinant only by a factor in $\QQ^\times$.
+
+By Borel~\cite[\S6, Theorem~6.2]{Bor77},~\cite{Bor80} and Burgos Gil~\cite[Theorem~9.12, (9.1), p.~80]{BG02}, the unrenormalized Borel regulator lattice has covolume $R_F^1(n) \sim_{\QQ^\times} \pi^{-d_n(F)} \zeta_F^*(1 - n)$, where $\zeta_F^*(1 - n) := \lim_{s \to 1 - n}(s + n - 1)^{-d_n(F)} \zeta_F(s)$. Passing to the renormalized Borel regulator $\reg_n^{\Bo}$ via~\cite[Definition~9.19, Remark~9.20 (9.4)--(9.5), Proposition~9.22, and Corollary~9.23, pp.~84--85]{BG02} gives covolume $R_F^{\Bo}(n) \sim_{\QQ^\times} \zeta_F^*(1 - n)$, and~\cite[Example~10.5, Remark~10.6, and Theorem~10.9]{BG02} yields $\reg_n^{\Bo} = 2\reg_n^{\Be}$. Passing to Zagier's normalization~\cite{Zag91} $\reg_n^{\Zag} \sim_{\QQ^\times} \pi^{n-1} \reg_n^{\Bo} \sim_{\QQ^\times} \eta_n$ multiplies the covolume by $\pi^{(n-1)d_n(F)}$, giving $R_F^{\Zag}(n) \sim_{\QQ^\times} \pi^{(n-1)d_n(F)} \zeta_F^*(1 - n)$.
+
+On the other hand, the functional equation of the completed Dedekind zeta function
+\[
+  \xi_F(s) \;=\; |\Delta_F|^{s/2} \bigl(\pi^{-s/2}\Gamma(s/2)\bigr)^{r_1} \bigl(2(2\pi)^{-s}\Gamma(s)\bigr)^{r_2} \zeta_F(s) \;=\; \xi_F(1 - s)
+\]
+gives, for every integer $n \ge 2$ (using $\Gamma(n/2) \in \sqrt{\pi}\,\QQ^\times$ for odd $n$, $\Gamma(n/2) \in \QQ^\times$ and $\Gamma((1-n)/2) \in \sqrt{\pi}\,\QQ^\times$ for even $n$, together with rational residues of $\Gamma$ at non-positive integers),
+\begin{equation}
+\label{eq:fe-zagier}
+  \zeta_F(n)
+  \;\sim_{\QQ^\times}\;
+  \frac{\pi^{n[F:\QQ] - d_n(F)}}{\sqrt{|\Delta_F|}}\, \zeta_F^*(1 - n)
+  \;\sim_{\QQ^\times}\;
+  \frac{\pi^{n([F:\QQ] - d_n(F))}}{\sqrt{|\Delta_F|}}\, R_F^{\Zag}(n).
+\end{equation}
+Equivalently, for any $\QQ$-basis $x_1, \dots, x_{d_n(F)}$ of $E_n(F)$,
+\begin{equation}
+\label{eq:zeta-det}
+  \zeta_F(n)
+  \;\sim_{\QQ^\times}\;
+  \frac{\pi^{n([F:\QQ] - d_n(F))}}{\sqrt{|\Delta_F|}}
+  \cdot
+  \det\!\bigl(\eta_{n,\sigma_j}(x_i)\bigr)_{1 \le i,j \le d_n(F)},
+\end{equation}
+with the empty determinant taken to be~$1$ when $d_n(F) = 0$ (totally real $F$ and even $n$, where~\eqref{eq:zeta-det} is the classical Siegel--Klingen theorem~\cite{Sie37,Kli62,Sie69} $\zeta_F(n) \in \frac{\pi^{n[F:\QQ]}}{\sqrt{|\Delta_F|}}\QQ^\times$). Formula~\eqref{eq:zeta-det} matches the preprint~\cite[\S7.4.1 (26), Proposition~7.15, and Corollary~C]{KRS26b} up to rational factors (e.g., for $F = \QQ(i)$, $n = 2$: $\zeta_{\QQ(i)}(2) = \frac{\pi^2}{6}\mathrm{Cat} \sim_{\QQ^\times} \frac{\pi^{2(2-1)}}{\sqrt{4}}\mathrm{Cat}$; for $F = \QQ$, $n = 3$: $\zeta_{\QQ}(3) = \zeta(3) \sim_{\QQ^\times} \frac{\pi^{3(1-1)}}{\sqrt{1}}\zeta(3)$). Note that Theorem~\ref{thm:main-two-value} and Corollary~\ref{cor:linear-tower} require~\eqref{eq:zeta-det} only up to a nonzero factor in $\Qbar(\pi)^\times$ (while the sharper rational-coset statement in~\eqref{eq:subfield-zeta} uses the rational-factor normalization~\eqref{eq:zeta-det} proved above); in particular, the exact scalar cancellation~\eqref{eq:scalar-cancel} in Theorem~\ref{thm:main-two-value}(2) is deduced independently from exact Dedekind zeta function monomial identities.
+
+\subsection{Joint algebraic independence of eigenspace regulator coordinates}
+\label{subsec:joint-eigenspace}
+
+\begin{proposition}[Joint Independence of Eigenspace Periods over $\Qbar(\pi)$]
+\label{prop:joint-eigenspace}
+Let $L/\QQ$ be a finite Galois extension with embedding $\iota_0 : L \hookrightarrow \Qbar \subset \CC$ and complex conjugation $c \in G = \Gal(L/\QQ)$. Let $S \subset \ZZ_{\ge 1}$ be any finite set of positive integers, and for each $n \in S$ choose a $\QQ$-basis $\calB_n = \{x_{n,1}, \dots, x_{n,k_n}\}$ of $E_n(L)^{(c = s_n)}$. Building on~\cite[Corollary~1.3]{Goe26a} for $\MTM_{\QQ}(L)$, the real numbers
+\[
+  \bigl\{\, \eta_n(x_{n,j}) \;:\; n \in S,\ 1 \le j \le k_n \,\bigr\}
+\]
+are algebraically independent over $\Qbar(\pi)$.
+\end{proposition}
+
+\begin{proof}
+For each $n \in S$, the classes $x_{n,1}, \dots, x_{n,k_n} \in E_n(L)$ are $\QQ$-linearly independent inside $\Ext^1_{\MTM_{\QQ}(L)}(\QQ(0), \QQ(n))$. Applying~\cite[Corollary~1.3]{Goe26a} to $S$ and the families $\calB_n$ ($n \in S$) yields joint algebraic independence over $\Qbar(\pi)$ of the $\sum_{n \in S} k_n$ complex numbers $\{z_{\mathrm{A}}(x_{n,j}) : n \in S,\ 1 \le j \le k_n\}$. By~\eqref{eq:sign-compat} and Lemma~\ref{lem:conj-equiv}(3) (\eqref{eq:retained-lift}), since each $x_{n,j} \in E_n(L)^{(c = s_n)}$,
+\[
+  -z_{\mathrm{A}}(x_{n,j}) \;\equiv\; z(x_{n,j}) \;=\; \mathrm{pr}_n\bigl(z(x_{n,j})\bigr) + r_{n,j} (2\pi i)^n \pmod{(2\pi i)^n \QQ}
+\]
+for some $r_{n,j} \in \QQ$, where $\mathrm{pr}_n(z(x_{n,j})) = \eta_n(x_{n,j})$ if $n$ is odd and $i\,\eta_n(x_{n,j})$ if $n$ is even. Because $-1, i \in \Qbar^\times$ and $(2\pi i)^n \QQ \subset \Qbar(\pi)$, each $\eta_n(x_{n,j})$ differs from $z_{\mathrm{A}}(x_{n,j})$ by an invertible affine transformation over $\Qbar(\pi)$. Hence
+\[
+  \Qbar\bigl(\pi,\ \{\eta_n(x_{n,j})\}\bigr) \;=\; \Qbar\bigl(\pi,\ \{z_{\mathrm{A}}(x_{n,j})\}\bigr)
+\]
+has transcendence degree $\sum_{n \in S} k_n$ over $\Qbar(\pi)$, proving the proposition.
+\end{proof}
+
+\section{Wedderburn block decomposition and generic Artin--Borel determinants}
+\label{sec:wedderburn}
+
+Keep $L/\QQ$, $\iota_0$, $G = \Gal(L/\QQ)$, $c \in G$, and $C = \langle c \rangle$. For each integer $n \ge 2$ (with $s_n = (-1)^{n-1}$), define the $\QQ$-vector space
+\[
+  W_n \;:=\; \bigl\{\, f : G \to \QQ \;:\; f(cg) = s_n f(g) \text{ for all } g \in G \,\bigr\},
+  \qquad (h \cdot f)(g) \;:=\; f(gh) \quad (h, g \in G).
+\]
+In weight $n = 1$, set
+\[
+  W_1 \;:=\; \Bigl\{\, f : G \to \QQ \;:\; f(cg) = f(g) \text{ for all } g \in G,\ \sum_{g \in G} f(g) = 0 \,\Bigr\},
+\]
+omitting the trivial constituent $\one$. Right translation in the argument defines a left $\QQ[G]$-module structure on $W_n$. For $n \ge 2$, $W_n = \Ind_C^G(\varepsilon_n)$ when $c \neq 1$ (where $\varepsilon_n(c) = s_n$), whereas when $c = 1$ ($L$ totally real), $W_n = \QQ[G]$ for odd $n \ge 3$ and $W_n = 0$ for even $n \ge 2$.
+
+Define the regulator map $R_n : E_n \to W_n \otimes_{\QQ} \RR$ by
+\[
+  \bigl(R_n(x)\bigr)(g) \;:=\; \eta_n(g \cdot x) \qquad (x \in E_n,\ g \in G).
+\]
+By Lemma~\ref{lem:conj-equiv}(1), $\eta_n(cg \cdot x) = s_n \eta_n(g \cdot x)$, so $R_n(x) \in W_n \otimes_{\QQ} \RR$ (and for $n = 1$, $\sum_{g \in G} \eta_1(g \cdot u) = \pm\sum_{g \in G} \log|\iota_0(g(u))| = \pm\log|N_{L/\QQ}(u)| = 0$, so $R_1(x) \in W_1 \otimes_{\QQ} \RR$). For all $h, g \in G$,
+\[
+  \bigl(R_n(h \cdot x)\bigr)(g) \;=\; \eta_n(gh \cdot x) \;=\; \bigl(R_n(x)\bigr)(gh) \;=\; \bigl(h \cdot R_n(x)\bigr)(g),
+\]
+so $R_n$ is $G$-equivariant. By Borel's regulator theorem~\cite{Bor74,Bor77} (and Dirichlet's unit theorem for $n = 1$), $R_n \otimes \RR : E_n \otimes_{\QQ} \RR \xrightarrow{\sim} W_n \otimes_{\QQ} \RR$ is an isomorphism of $\RR[G]$-modules. By equality of characters in characteristic~$0$, there exists a $\QQ[G]$-module isomorphism $\psi_n : W_n \xrightarrow{\sim} E_n$. Fix such an isomorphism $\psi_n$ for each $n \ge 1$, and set
+\[
+  T_n \;:=\; R_n \circ \psi_n \;\in\; \End_{\RR[G]}(W_n \otimes_{\QQ} \RR).
+\]
+
+\subsection{Frobenius reciprocity and joint genericity}
+\label{subsec:frob-generic}
+
+\begin{lemma}[Frobenius Reciprocity and Joint Genericity]
+\label{lem:frob-generic}
+Let $L/\QQ$ be a finite Galois extension with $G = \Gal(L/\QQ)$ and complex conjugation $c \in G$. For every integer $n \ge 1$, evaluation at $1 \in G$ defines a $\QQ$-linear isomorphism
+\[
+  \ev_1 : \Hom_{\QQ[G]}(E_n, W_n) \xrightarrow{\ \sim\ } \bigl(E_n^{(c = s_n)}\bigr)^*,
+  \qquad
+  \Phi \longmapsto \bigl(x \mapsto \Phi(x)(1)\bigr),
+\]
+with inverse $\ell \mapsto \Phi_\ell$, $\Phi_\ell(x)(g) := \ell(g \cdot x)$ \textup{(extending $\ell$ by~$0$ on $E_n^{(c = -s_n)}$)}. Consequently, building on~\cite[Corollary~1.3]{Goe26a}, for any finite set $S \subset \ZZ_{\ge 1}$, the tuple
+\[
+  (T_n)_{n \in S} \;\in\; \bigoplus_{n \in S} \End_{\Qbar[G]}(W_n \otimes_{\QQ} \Qbar) \otimes_{\Qbar} \CC
+\]
+is jointly generic over $\Qbar(\pi)$: in any $\Qbar$-basis of $\bigoplus_{n \in S} \End_{\Qbar[G]}(W_n \otimes_{\QQ} \Qbar)$, its coordinates are algebraically independent over $\Qbar(\pi)$.
+\end{lemma}
+
+\begin{proof}
+For $n \ge 2$ and $\Phi \in \Hom_{\QQ[G]}(E_n, W_n)$, setting $\ell(x) := \Phi(x)(1)$ gives
+\[
+  \ell(cx) \;=\; \Phi(cx)(1) \;=\; (c \cdot \Phi(x))(1) \;=\; \Phi(x)(c) \;=\; s_n \Phi(x)(1) \;=\; s_n \ell(x),
+\]
+so $\ell$ vanishes on $E_n^{(c = -s_n)}$ and $\Phi(x)(g) = (g \cdot \Phi(x))(1) = \ell(g \cdot x)$. Conversely, any $\ell \in (E_n^{(c = s_n)})^*$ extended by~$0$ on $E_n^{(c = -s_n)}$ satisfies $\ell(cx) = s_n \ell(x)$, so $\Phi_\ell(x)(cg) = s_n \Phi_\ell(x)(g)$ and $\Phi_\ell$ is $G$-equivariant with $\ev_1(\Phi_\ell) = \ell$. For $n = 1$, every $G$-map $E_1 \to \QQ[C \backslash G]$ (functions satisfying $f(cg) = f(g)$) automatically lands in the sum-zero subspace $W_1$ because $E_1$ has no trivial $G$-constituent ($E_1^G = \ZZ^\times \otimes_{\ZZ} \QQ = 0$).
+
+Under $\ev_1$, the regulator $R_n$ corresponds precisely to $\eta_n|_{E_n^{(c = s_n)}}$. Since $\ev_1$ and right composition with $\psi_n : W_n \xrightarrow{\sim} E_n$ are $\QQ$-linear isomorphisms, Proposition~\ref{prop:joint-eigenspace} implies that the coordinates of $(T_n)_{n \in S}$ in any $\Qbar$-basis of $\bigoplus_{n \in S} \End_{\Qbar[G]}(W_n \otimes_{\QQ} \Qbar)$ are algebraically independent over $\Qbar(\pi)$.
+\end{proof}
+
+\subsection{Wedderburn splitting over \texorpdfstring{$\Qbar$}{Q-bar} and proof of \texorpdfstring{Theorem~\ref{thm:wedderburn-factorization}}{Theorem 1.2}}
+\label{subsec:wedderburn-split}
+
+For each $n \ge 1$ and $\rho \in \widehat{G}$, let
+\[
+  M_{n,\rho} \;:=\; \Hom_{\Qbar[G]}(\rho,\, W_n \otimes_{\QQ} \Qbar).
+\]
+By Frobenius reciprocity (and checking $c = 1$ directly), $\dim_{\Qbar} M_{n,\rho} = m_{n,\rho}$ matches~\eqref{eq:mult-def}, so $I_n = \{\rho \in \widehat{G} : m_{n,\rho} > 0\}$. Because $\Qbar$ is algebraically closed, Schur's lemma gives $\End_{\Qbar[G]}(\rho) = \Qbar \cdot \id_\rho$ for \emph{every} $\rho \in \widehat{G}$---regardless of its Frobenius--Schur indicator (orthogonal, symplectic, or non-self-dual $\rho \not\cong \bar{\rho}$) or its Schur index over $\QQ$. Wedderburn's decomposition therefore yields canonical $\Qbar$-isomorphisms
+\begin{equation}
+\label{eq:wedderburn-space}
+  W_n \otimes_{\QQ} \Qbar \;\cong\; \bigoplus_{\rho \in I_n} \rho \otimes_{\Qbar} M_{n,\rho},
+\end{equation}
+and
+\begin{equation}
+\label{eq:wedderburn-end}
+  \End_{\Qbar[G]}(W_n \otimes_{\QQ} \Qbar)
+  \;\xrightarrow{\ \sim\ }\;
+  \bigoplus_{\rho \in I_n} \End_{\Qbar}(M_{n,\rho})
+  \;\cong\;
+  \bigoplus_{\rho \in I_n} \Mat_{m_{n,\rho}}(\Qbar),
+\end{equation}
+with dimension check $\sum_{\rho \in I_n} m_{n,\rho}^2 = \dim_{\QQ} W_n^{(c = s_n)} = \dim_{\QQ} E_n^{(c = s_n)}$.
+
+Fix a $\Qbar$-basis of each $M_{n,\rho}$, write $T_n = \bigoplus_{\rho \in I_n} (\id_\rho \otimes X_{n,\rho})$ with $X_{n,\rho} \in \Mat_{m_{n,\rho}}(\CC)$, and define the \emph{generic Artin--Borel block determinant}
+\[
+  D_{n,\rho} \;:=\; \det(X_{n,\rho}) \in \CC \qquad (\rho \in I_n).
+\]
+Notice that $D_{n,\rho}$ is independent of the choice of $\Qbar$-basis of $M_{n,\rho}$, while changing the fixed $\QQ[G]$-isomorphism $\psi_n : W_n \xrightarrow{\sim} E_n$ multiplies $T_n$ on the right by an invertible element of $\End_{\QQ[G]}(W_n)$, rescaling each $D_{n,\rho}$ only by a nonzero constant in $\Qbar^\times$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  x=0.96cm, y=1.0cm,
+  font=\footnotesize,
+  >=Stealth,
+  every node/.style={inner sep=2pt}
+]
+\definecolor{evenBlueFill}{HTML}{DCE8F5}
+\definecolor{evenBlueEdge}{HTML}{1F5C99}
+\definecolor{oddGreenFill}{HTML}{D4EDDC}
+\definecolor{oddGreenEdge}{HTML}{1E6B3C}
+\definecolor{bothTealFill}{HTML}{C6E5DF}
+\definecolor{bothTealEdge}{HTML}{125A52}
+\definecolor{accentAmber}{HTML}{B34700}
+
+\begin{scope}[xshift=0cm]
+  \node[anchor=base, font=\scriptsize\bfseries] at (3.60, 5.76) {\strut (a) Parity covering $I_p \cup I_q = \widehat{G}$ ($p$ even, $q$ odd)};
+
+  \draw[rounded corners=3pt, draw=black!55, fill=black!2, line width=0.75pt] (0.0, 1.66) rectangle (7.20, 5.52);
+  \node[anchor=north, font=\fontsize{6.2}{7.2}\selectfont] at (3.60, 5.44) {\textbf{All irreps $\widehat{G}$}\;\;{\color{accentAmber}(outside $I_p \cup I_q$: \textbf{EMPTY})}};
+
+  \begin{scope}
+    \fill[evenBlueFill, fill opacity=0.75] (2.52, 3.58) ellipse [x radius=1.70, y radius=1.38];
+    \fill[oddGreenFill, fill opacity=0.75] (4.68, 3.58) ellipse [x radius=1.70, y radius=1.38];
+    \begin{scope}
+      \clip (2.52, 3.58) ellipse [x radius=1.70, y radius=1.38];
+      \fill[bothTealFill] (4.68, 3.58) ellipse [x radius=1.70, y radius=1.38];
+    \end{scope}
+    \draw[evenBlueEdge, line width=1.1pt] (2.52, 3.58) ellipse [x radius=1.70, y radius=1.38];
+    \draw[oddGreenEdge, line width=1.1pt] (4.68, 3.58) ellipse [x radius=1.70, y radius=1.38];
+  \end{scope}
+
+  \node[align=center, font=\fontsize{5.1}{6.1}\selectfont, text=evenBlueEdge] at (1.94, 3.58) {%
+    \textbf{$I_p$ ($p$ even)}\\[1pt]
+    $\rho^{(c=-1)} \neq 0$\\[2pt]
+    {\fontsize{4.3}{5.1}\selectfont e.g.\ $\operatorname{sgn} \in \widehat{S_3}$,}\\
+    {\fontsize{4.3}{5.1}\selectfont $\chi_F$ (imag.\ quad.)}%
+  };
+
+  \node[align=center, font=\fontsize{5.1}{6.1}\selectfont, text=oddGreenEdge] at (5.26, 3.58) {%
+    \textbf{$I_q$ ($q$ odd)}\\[1pt]
+    $\rho^{(c=+1)} \neq 0$\\[2pt]
+    {\fontsize{4.3}{5.1}\selectfont \textbf{always} $\mathbf{1} \in I_q$}\\
+    {\fontsize{4.3}{5.1}\selectfont ($\dim \mathbf{1}^H = 1$)}%
+  };
+
+  \node[align=center, font=\fontsize{4.6}{5.5}\selectfont, text=bothTealEdge] at (3.60, 3.58) {%
+    \textbf{$I_p \cap I_q$}\\[1pt]
+    both\\
+    signs\\[1pt]
+    {\fontsize{4.2}{5.0}\selectfont (e.g.\ $V_2$)}%
+  };
+
+  \node[anchor=south, font=\fontsize{5.6}{6.4}\selectfont, text=accentAmber] at (3.60, 1.74) {Every $\rho \in \widehat{G}$ has $m_{p,\rho} + m_{q,\rho} = \dim\rho > 0$};
+
+  \draw[rounded corners=2.5pt, draw=oddGreenEdge, fill=oddGreenFill!60, line width=0.8pt] (0.0, 0.00) rectangle (7.20, 1.44);
+  \node[align=center, font=\scriptsize, scale=0.75, text=oddGreenEdge!85!black] at (3.60, 0.72) {%
+    \textbf{Exact Scalar Cancellation \& Ideal Equality (Thm.\ 1.1(2)):}\\[2.5pt]
+    $\sum \alpha_j w_j = \sum \beta_j w_j \iff \prod \zeta_{F_j}(s)^{\alpha_j} = \prod \zeta_{F_j}(s)^{\beta_j}$ ($\widehat{G}$ covered)\\[2pt]
+    $\implies I_{\overline{\mathbb{Q}}(\pi)}(Z_{p,q}(F_1),\dots,Z_{p,q}(F_r)) = I_{\overline{\mathbb{Q}}(\pi)}(\zeta_{F_1}(s),\dots,\zeta_{F_r}(s))$%
+  };
+\end{scope}
+
+\begin{scope}[xshift=7.75cm]
+  \node[anchor=base, font=\scriptsize\bfseries] at (3.55, 5.76) {\strut (b) Wedderburn blocks of $T_n|_{W_n^H}$ (Thm.\ 1.2)};
+
+  \draw[rounded corners=3pt, draw=black!50, fill=black!2, line width=0.75pt] (0.0, 1.66) rectangle (7.10, 5.52);
+  \node[anchor=north, font=\scriptsize] at (3.55, 5.44) {$W_n^H \otimes_{\mathbb{Q}} \overline{\mathbb{Q}} \;\cong\; \bigoplus_{\rho \in I_n} \rho^H \otimes_{\bar{\mathbb{Q}}} M_{n,\rho}$};
+
+  \draw[line width=1.05pt, black!75] (0.32, 4.80) -- (0.18, 4.80) -- (0.18, 2.16) -- (0.32, 2.16);
+  \draw[line width=1.05pt, black!75] (3.12, 4.80) -- (3.26, 4.80) -- (3.26, 2.16) -- (3.12, 2.16);
+
+  \fill[oddGreenFill] (0.38, 4.02) rectangle (1.00, 4.60);
+  \draw[oddGreenEdge, line width=0.8pt] (0.38, 4.02) rectangle (1.00, 4.60);
+  \node[font=\fontsize{5.4}{6.2}\selectfont\bfseries, text=oddGreenEdge] at (0.69, 4.31) {$X_{n,\rho_1}$};
+
+  \fill[oddGreenFill] (1.04, 3.40) rectangle (1.66, 3.98);
+  \draw[oddGreenEdge, line width=0.8pt] (1.04, 3.40) rectangle (1.66, 3.98);
+  \node[font=\fontsize{5.4}{6.2}\selectfont\bfseries, text=oddGreenEdge] at (1.35, 3.69) {$X_{n,\rho_1}$};
+
+  \draw[dashed, oddGreenEdge, line width=0.65pt] (0.32, 3.34) rectangle (1.72, 4.66);
+
+  \fill[evenBlueFill] (1.86, 2.32) rectangle (2.74, 3.22);
+  \draw[evenBlueEdge, line width=0.85pt] (1.86, 2.32) rectangle (2.74, 3.22);
+  \node[font=\scriptsize\bfseries, text=evenBlueEdge] at (2.30, 2.77) {$X_{n,\rho_2}$};
+
+  \node[font=\scriptsize, text=black!40] at (2.30, 4.48) {$0$};
+  \node[font=\scriptsize, text=black!40] at (1.02, 2.72) {$0$};
+
+  \node[anchor=west, draw=oddGreenEdge, fill=white, rounded corners=2pt, inner xsep=3.0pt, inner ysep=2.4pt, align=left, font=\fontsize{5.8}{6.9}\selectfont] (ann1) at (3.62, 4.10) {%
+    \textbf{Multiplicity (exponent):}\\
+    $\dim_{\bar{\mathbb{Q}}} \rho^H$ identical copies\\
+    $\implies D_{n,\rho}^{\,\dim\rho^H}$ in $\det$%
+  };
+  \draw[preaction={draw=white, line width=2.4pt}, -{Stealth[length=1.9mm,width=1.4mm]}, line width=0.8pt, oddGreenEdge] (ann1.west) -- (1.76, 4.10);
+
+  \node[anchor=west, draw=evenBlueEdge, fill=white, rounded corners=2pt, inner xsep=2.8pt, inner ysep=2.2pt, align=left, font=\fontsize{5.4}{6.4}\selectfont] (ann2) at (3.62, 2.70) {%
+    \textbf{Block size (generic):}\\
+    $m_{n,\rho} = \dim \rho^{(c = s_n)}$\\
+    $X_{n,\rho} \in \mathrm{Mat}_{m_{n,\rho}}$\\
+    $D_{n,\rho} := \det(X_{n,\rho})$%
+  };
+  \draw[preaction={draw=white, line width=2.4pt}, -{Stealth[length=1.9mm,width=1.4mm]}, line width=0.8pt, evenBlueEdge] (ann2.west) -- (2.78, 2.70);
+
+  \draw[rounded corners=2.5pt, draw=accentAmber!80, fill=accentAmber!6, line width=0.75pt] (0.0, 0.00) rectangle (7.10, 1.44);
+  \node[align=center, font=\scriptsize, scale=0.74] at (3.55, 0.72) {%
+    \textbf{Subfield product:}\; $\zeta_F(n) = a_{F,n}\prod_{\rho \in I_n} D_{n,\rho}^{\,\dim\rho^H}$\; ($a_{F,n} \in \overline{\mathbb{Q}}(\pi)^\times$)\\[2.5pt]
+    {\color{black!80}\textbf{Example} $F = \mathbb{Q}(\sqrt[3]{2})$ ($S_3$, $H = \langle c \rangle$):}\\[1.5pt]
+    {\color{black!80}$\zeta_F(2) = a_{F,2}\, D_{2,V_2}$,\qquad $\zeta_F(3) = a_{F,3}\, D_{3,\mathbf{1}}\, D_{3,V_2}$}%
+  };
+\end{scope}
+
+\end{tikzpicture}
+\caption{Parity coverage and Wedderburn block factorization in Theorems~\ref{thm:wedderburn-factorization} and~\ref{thm:main-two-value}. Left: complex conjugation $c \in G$ decomposes every irreducible $\rho \in \widehat{G}$ into $\rho^{(c=+1)} \oplus \rho^{(c=-1)}$, forcing $m_{q,\rho} + m_{p,\rho} = \dim \rho > 0$ and hence $I_p \cup I_q = \widehat{G}$ for any opposite-parity $p, q \ge 2$. Right: on $H$-invariants $W_n^H \otimes \Qbar$, the generic regulator endomorphism splits into independent blocks $X_{n,\rho}$ of size $m_{n,\rho} \times m_{n,\rho}$ repeated with multiplicity $\dim \rho^H$, giving $\det(T_n|_{W_n^H}) = \prod_{\rho \in I_n} D_{n,\rho}^{\dim \rho^H}$.}
+\label{fig:wedderburn-parity}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:wedderburn-factorization}]
+\emph{(1)} By Lemma~\ref{lem:frob-generic} and~\eqref{eq:wedderburn-end}, all matrix entries $(X_{n,\rho})_{i,j}$ ($n \in S$, $\rho \in I_n$, $1 \le i,j \le m_{n,\rho}$) are jointly algebraically independent over $\Qbar(\pi)$. If a polynomial $P((Y_{n,\rho})) \in \Qbar(\pi)[Y_{n,\rho}]$ vanishes at $Y_{n,\rho} = \det(X_{n,\rho})$, then it vanishes identically as a polynomial in the independent indeterminates $(X_{n,\rho})_{i,j}$. Specializing each $m_{n,\rho} \times m_{n,\rho}$ matrix $X_{n,\rho}$ (note $m_{n,\rho} \ge 1$ for $\rho \in I_n$) to $\diag(t_{n,\rho}, 1, \dots, 1)$ gives $\det(X_{n,\rho}) = t_{n,\rho}$ and hence $P((t_{n,\rho})) \equiv 0$, forcing $P \equiv 0$.
+
+\medskip
+\emph{(2)} Fix $H \le G$ and $F = L^H$. Taking $H$-invariants in~\eqref{eq:wedderburn-space} yields
+\[
+  W_n^H \otimes_{\QQ} \Qbar \;\cong\; \bigoplus_{\rho \in I_n} \rho^H \otimes_{\Qbar} M_{n,\rho},
+\]
+on which $T_n$ acts as $\bigoplus_{\rho \in I_n} (\id_{\rho^H} \otimes X_{n,\rho})$ (Figure~\ref{fig:wedderburn-parity}, right). Taking determinants gives
+\begin{equation}
+\label{eq:det-invariants}
+  \det\!\left(T_n \big|_{W_n^H \otimes_{\QQ} \CC}\right)
+  \;=\; \prod_{\rho \in I_n} \det(X_{n,\rho})^{\dim_{\Qbar} \rho^H}
+  \;=\; \prod_{\rho \in I_n} D_{n,\rho}^{\,\dim \rho^H}.
+\end{equation}
+(Notice the structural distinction: $m_{n,\rho} = \dim \rho^{(c = s_n)}$ is the \emph{size} of the block $X_{n,\rho}$, whereas $\dim \rho^H$ is the \emph{exponent} of $D_{n,\rho}$.)
+
+For $n \ge 2$, restriction (base change) and transfer yield $E_n(F) \xrightarrow{\sim} E_n(L)^H$~\cite[(2.16.2)]{DG05} (since $L/F$ is Galois even for non-normal $H$), so the fixed $\QQ[G]$-isomorphism $\psi_n$ restricts to a $\QQ$-linear isomorphism $\psi_n|_{W_n^H} : W_n^H \xrightarrow{\sim} E_n(L)^H \cong E_n(F)$. Meanwhile, $W_n^H$ consists of functions on the cosets $gH \in G/H$ (bijective with the embeddings $\sigma_{gH} = (\iota_0 \circ g)|_F : F \hookrightarrow \CC$) satisfying $f(cgH) = s_n f(gH)$, so a $\QQ$-basis of $W_n^H$ is indexed by the $d_n(F)$ representatives $\sigma_1, \dots, \sigma_{d_n(F)}$ of Section~\ref{subsec:borel-norm}. In these rational bases, the matrix of $T_n|_{W_n^H}$ is $(\eta_{n,\sigma_j}(x_i))_{1 \le i,j \le d_n(F)}$ (up to transposition, which preserves the determinant) for a $\QQ$-basis $\{x_i\}$ of $E_n(F)$. Comparing~\eqref{eq:det-invariants} with~\eqref{eq:zeta-det} proves~\eqref{eq:subfield-zeta}.
+
+For $n = 1$, $E_1(L)^H = \calO_F^\times \otimes_{\ZZ} \QQ$. Because $c$ fixes each real coset and swaps each conjugate pair $(gH, cgH)$ of complex cosets, the sum-zero space $W_1^H$ consists of functions on the $r_1(F) + r_2(F)$ infinite places of $F$ satisfying the weighted sum-zero relation $\sum_{v \text{ real}} f(v) + 2\sum_{v \text{ complex}} f(v) = 0$. Since $\Reg(F)$ is the absolute value of any $(r_1(F) + r_2(F) - 1) \times (r_1(F) + r_2(F) - 1)$ minor of the weighted log-unit matrix $(\delta_v \log|\sigma_v(u_i)|)$ ($\delta_v = 1$ for real $v$ and $\delta_v = 2$ for complex $v$), multiplying complex rows by~$2$ and omitting one place rescales the determinant by a nonzero rational number, yielding~\eqref{eq:subfield-reg} and, via the analytic class number formula, the residue relation.
+\end{proof}
+
+\begin{remark}[Complex conjugate pairs and Schur-index-$2$ irreducibles]
+Although $T_n$ is defined over $\RR$, non-self-dual conjugate irreducibles $\rho \not\cong \bar{\rho}$ still yield algebraically independent complex numbers $D_{n,\rho}$ and $D_{n,\bar{\rho}}$ over $\Qbar(\pi)$: for instance, when $G = C_3$ and $n = 3$, $(t_0 + t_1 + t_2,\; t_0 + \zeta_3 t_1 + \zeta_3^2 t_2,\; t_0 + \zeta_3^2 t_1 + \zeta_3 t_2)$ ($\zeta_3 = e^{2\pi i/3}$) is an invertible $3 \times 3$ Vandermonde $\Qbar$-linear transformation of three algebraically independent real numbers $t_0, t_1, t_2$. Likewise, for any rational isotypic component indexed by a $\Gal(\Qbar/\QQ)$-orbit $\mathcal{O} \subseteq I_n$, extending scalars of its rational endomorphism algebra to $\Qbar$ splits it as $\prod_{\rho \in \mathcal{O}} \Mat_{m_{n,\rho}}(\Qbar)$, handling all Schur-index-$2$ and non-rational characters uniformly. No equivariant Tamagawa or Stark conjecture identifying individual $D_{n,\rho}$ with nonabelian Artin $L$-values is needed anywhere.
+\end{remark}
+
+\section{Dedekind zeta relation ideals, two-value recognition, and tower independence}
+\label{sec:main-proofs}
+
+We first record the classical binomial structure of polynomial relations among Dedekind zeta functions on $\RePart(s) > 1$. Multiplicative independence of irreducible Artin $L$-functions goes back to Artin~\cite[Satz~5, p.~106]{Art24}; stronger algebraic-independence theorems over $\CC$ and over meromorphic functions of order $< 1$ appear in Nicolae~\cite[Corollary~4]{Nic01} and Cimpoea\c{s}--Nicolae~\cite{CN19}. Below is a short self-contained proof on $\RePart(s) > 1$ avoiding any assumption of meromorphic continuation of general Artin $L$-functions.
+
+\begin{lemma}[Algebraic Independence of Irreducible Artin $L$-Functions on $\RePart(s) > 1$]
+\label{lem:artin-indep}
+For any finite Galois extension $L/\QQ$ with $G = \Gal(L/\QQ)$, the Artin $L$-functions $\{L(\rho, s) : \rho \in \widehat{G}\}$ are algebraically independent over $\CC$ as holomorphic functions on the half-plane $\RePart(s) > 1$. Consequently, for any subgroups $H_1, \dots, H_r \le G$ \textup{($F_j = L^{H_j}$)}, the ideal of polynomial relations over $\CC$ \textup{(and over $\Qbar(\pi)$)} satisfied by $(\zeta_{F_1}(s), \dots, \zeta_{F_r}(s))$ on $\RePart(s) > 1$ \textup{(equivalently on $\CC$)} is generated by binomials:
+\begin{equation}
+\label{eq:zeta-binomial-ideal}
+  I_{\CC}\bigl(\zeta_{F_1}(s), \dots, \zeta_{F_r}(s)\bigr)
+  \;=\;
+  \Bigl\langle\, Y^\alpha - Y^\beta \;:\; \alpha, \beta \in \ZZ_{\ge 0}^r,\ \prod_{j=1}^r \zeta_{F_j}(s)^{\alpha_j} = \prod_{j=1}^r \zeta_{F_j}(s)^{\beta_j} \,\Bigr\rangle.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Distinct monomials $\prod_{\rho \in \widehat{G}} L(\rho, s)^{e_\rho}$ ($e_\rho \in \ZZ_{\ge 0}$) are the Artin $L$-functions $L(V_i, s)$ of finite-dimensional representations $V_i = \bigoplus_\rho \rho^{\oplus e_\rho}$ with pairwise distinct characters $\chi_i$ (the empty monomial giving $V_0 = 0$, $L(0, s) = 1$). Suppose $\sum_{i=1}^m \kappa_i L(V_i, s) \equiv 0$ on $\RePart(s) > 1$ with $\kappa_i \in \CC$. For any integer $a \ge 0$ and any tuple $(g_1, \dots, g_a) \in G^a$, Chebotarev's density theorem~\cite{Che26} supplies pairwise distinct unramified rational primes $\ell_1, \dots, \ell_a$ with $\Frob_{\ell_k}$ in the conjugacy class of $g_k$. The Dirichlet coefficient of $(\ell_1 \cdots \ell_a)^{-s}$ in $L(V_i, s)$ equals $\prod_{k=1}^a \chi_i(g_k)$ (and~$1$ when $a = 0$). By uniqueness of Dirichlet series on $\RePart(s) > 1$, $\sum_{i=1}^m \kappa_i \prod_{k=1}^a \chi_i(g_k) = 0$ for all $a \ge 0$ and all $(g_1, \dots, g_a) \in G^a$, so $\sum_{i=1}^m \kappa_i Q((\chi_i(g))_{g \in G}) = 0$ for every polynomial $Q$ in $|G|$ variables. Since the vectors $(\chi_i(g))_{g \in G} \in \CC^{|G|}$ are pairwise distinct, Lagrange interpolation forces $\kappa_i = 0$ for all $i$.
+
+By Artin formalism (including all ramified Euler factors: at any rational prime $\ell$, the inertia-invariant subspace $\CC[G/H_j]^{I_\ell^{\mathrm{in}}}$ has a basis of $I_\ell^{\mathrm{in}}$-orbit sums, and each decomposition-group orbit, corresponding to a prime $\frakp$ of $F_j$ above $\ell$, splits into $f(\frakp|\ell)$ inertia orbits permuted cyclically by $\Frob_\ell$, contributing $(1 - \ell^{-f(\frakp|\ell)s})^{-1}$), we have the exact identity of Euler products on $\RePart(s) > 1$,
+\begin{equation}
+\label{eq:artin-fact}
+  \zeta_{F_j}(s) \;=\; L\bigl(\Ind_{H_j}^G \one,\, s\bigr) \;=\; \prod_{\rho \in \widehat{G}} L(\rho, s)^{\,\dim \rho^{H_j}}.
+\end{equation}
+Because $\{L(\rho, s)\}_{\rho \in \widehat{G}}$ are algebraically independent over $\CC$ on $\RePart(s) > 1$, grouping terms of any relation $\sum_\alpha \kappa_\alpha \prod_j \zeta_{F_j}(s)^{\alpha_j} \equiv 0$ by their exponent vector in $\ZZ_{\ge 0}^{\widehat{G}}$ forces $\sum_\alpha \kappa_\alpha = 0$ on each collision class, expressing the polynomial as a $\CC$-linear combination of binomials $Y^\alpha - Y^\beta$ with $\sum_j \alpha_j \dim \rho^{H_j} = \sum_j \beta_j \dim \rho^{H_j}$ for all $\rho \in \widehat{G}$. By~\eqref{eq:artin-fact} and analytic continuation of Dedekind zeta functions, this holds if and only if $\prod_j \zeta_{F_j}(s)^{\alpha_j} = \prod_j \zeta_{F_j}(s)^{\beta_j}$ identically on $\CC$, proving~\eqref{eq:zeta-binomial-ideal}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-two-value}]
+\emph{(1)} By Theorem~\ref{thm:wedderburn-factorization}(1), the elements $\{D_{n,\rho} : n \in S \cup \{1\},\ \rho \in I_n\}$ are algebraically independent over $A := \Qbar(\pi)$. For each $(j, n) \in \calP$, let $v_{j,n} \in \bigoplus_{m \in S} \ZZ^{I_m}$ be the vector supported in the $n$-th summand with $(n, \rho)$-coordinate $\dim \rho^{H_j}$. By Theorem~\ref{thm:wedderburn-factorization}(2), $a_{F_j,n}^{-1} \zeta_{F_j}(n) = D^{v_{j,n}}$ is a monomial in $\{D_{n,\rho}\}$ with exponent vector $v_{j,n}$.
+
+For any finite list of monomials $M_1 = D^{u_1}, \dots, M_k = D^{u_k}$ in algebraically independent indeterminates over $A$, a polynomial $\sum_\alpha \kappa_\alpha M^\alpha = \sum_w (\sum_{\sum \alpha_i u_i = w} \kappa_\alpha) D^w$ vanishes if and only if $\sum_{\sum \alpha_i u_i = w} \kappa_\alpha = 0$ for every $w$. Subtracting one representative $\alpha^{(w)}$ per collision class writes the relation as a linear combination of binomials $Y^\alpha - Y^\beta$ with $\sum \alpha_i u_i = \sum \beta_i u_i$. Moreover, if $\{u_i : i \in J\}$ is a $\QQ$-basis of $\spanQ_{\QQ}\{u_1, \dots, u_k\}$, then $\{M_i : i \in J\}$ satisfies no nontrivial binomial relation (hence is algebraically independent over $A$), whereas every $M_\ell$ satisfies a nonzero power relation $M_\ell^N = \prod_{i \in J} M_i^{e_i}$ (hence is algebraic over $A(M_i : i \in J)$). Thus $\trdeg_A A(M_1, \dots, M_k) = \rank_{\QQ}\{u_1, \dots, u_k\}$.
+
+Applying this to $\{a_{F_j,n}^{-1}\zeta_{F_j}(n) : (j,n) \in \calP\}$ yields the stated scaled binomial ideal and, since the summands $\ZZ^{I_n}$ for distinct $n \in S$ are disjoint, proves~\eqref{eq:multi-trdeg}. Including weight $n = 1$ embeds the weight-$1$ field $A(\{\Reg(F_j)\})$ inside $A(\{D_{1,\rho}\}_{\rho \in I_1})$ and the weight-$\ge 2$ field inside $A(\{D_{n,\rho}\}_{n \in S,\ \rho \in I_n})$ on disjoint sets of algebraically independent indeterminates over $A$, proving linear (and algebraic) disjointness over $A = \Qbar(\pi)$; passing to the directed union over all finite subsets $S \subset \ZZ_{\ge 2}$ extends this linear disjointness to the full field generated by $\{\zeta_{F_j}(n) : 1 \le j \le r,\ n \ge 2\}$ (and identically for $\{\Res_{s=1}\zeta_{F_j}(s)\}$ since $\Res_{s=1}\zeta_{F_j}(s) \in A^\times \cdot \Reg(F_j)$).
+
+\medskip
+\emph{(2)} Without loss of generality assume $p$ is even ($s_p = -1$) and $q$ is odd ($s_q = +1$). By Theorem~\ref{thm:wedderburn-factorization}(2),
+\[
+  Z_{p,q}(F_j) \;=\; (a_{F_j,p}\, a_{F_j,q}) \cdot D^{w_j},
+  \qquad
+  w_j \;:=\; \Bigl((\dim \rho^{H_j})_{\rho \in I_p},\; (\dim \rho^{H_j})_{\rho \in I_q}\Bigr) \in \ZZ_{\ge 0}^{I_p \sqcup I_q},
+\]
+where the indeterminates $\{D_{p,\rho}\}_{\rho \in I_p} \sqcup \{D_{q,\rho}\}_{\rho \in I_q}$ are jointly algebraically independent over $\Qbar(\pi)$ by Theorem~\ref{thm:wedderburn-factorization}(1).
+
+\emph{Covering property.} For every $\rho \in \widehat{G}$, the involution $c \in G$ splits $\rho = \rho^{(c = +1)} \oplus \rho^{(c = -1)}$, so by~\eqref{eq:mult-def},
+\[
+  m_{q,\rho} + m_{p,\rho} \;=\; \dim_{\Qbar} \rho^{(c = +1)} + \dim_{\Qbar} \rho^{(c = -1)} \;=\; \dim_{\Qbar} \rho \;>\; 0.
+\]
+Hence every irreducible $\rho \in \widehat{G}$ lies in at least one of $I_p$ or $I_q$ (Figure~\ref{fig:wedderburn-parity}, left):
+\begin{equation}
+\label{eq:covering}
+  I_p \cup I_q \;=\; \widehat{G}.
+\end{equation}
+
+Therefore $\alpha, \beta \in \ZZ_{\ge 0}^r$ satisfy the monomial collision $\sum_{j=1}^r \alpha_j w_j = \sum_{j=1}^r \beta_j w_j$ in $\ZZ^{I_p \sqcup I_q}$ if and only if $\sum_{j=1}^r \alpha_j \dim \rho^{H_j} = \sum_{j=1}^r \beta_j \dim \rho^{H_j}$ for \emph{every} $\rho \in \widehat{G}$, which by~\eqref{eq:artin-fact} holds if and only if
+\begin{equation}
+\label{eq:fn-monomial}
+  \prod_{j=1}^r \zeta_{F_j}(s)^{\alpha_j} \;=\; \prod_{j=1}^r \zeta_{F_j}(s)^{\beta_j}
+\end{equation}
+identically on $\RePart(s) > 1$ (and hence on $\CC$). Evaluating~\eqref{eq:fn-monomial} at $s = p$ and $s = q$ and multiplying yields
+\begin{equation}
+\label{eq:val-monomial}
+  \prod_{j=1}^r Z_{p,q}(F_j)^{\alpha_j} \;=\; \prod_{j=1}^r Z_{p,q}(F_j)^{\beta_j}.
+\end{equation}
+Dividing both sides of~\eqref{eq:val-monomial} by the identical nonzero monomial $D^{\sum \alpha_j w_j} = D^{\sum \beta_j w_j}$ establishes \emph{exact scalar cancellation}:
+\begin{equation}
+\label{eq:scalar-cancel}
+  \prod_{j=1}^r (a_{F_j,p}\, a_{F_j,q})^{\alpha_j}
+  \;=\;
+  \prod_{j=1}^r (a_{F_j,p}\, a_{F_j,q})^{\beta_j}
+  \qquad \text{whenever } \sum_{j=1}^r \alpha_j w_j = \sum_{j=1}^r \beta_j w_j.
+\end{equation}
+
+To prove~\eqref{eq:ideal-equality}, let $P(Y_1, \dots, Y_r) = \sum_\alpha \kappa_\alpha Y^\alpha \in \Qbar(\pi)[Y_1, \dots, Y_r]$ vanish at $(Z_{p,q}(F_1), \dots, Z_{p,q}(F_r))$. Substituting $Z_{p,q}(F_j) = (a_{F_j,p} a_{F_j,q}) D^{w_j}$ and grouping by $u = \sum_j \alpha_j w_j \in \ZZ_{\ge 0}^{I_p \sqcup I_q}$, algebraic independence of $\{D_{p,\rho}\} \sqcup \{D_{q,\rho}\}$ over $\Qbar(\pi)$ yields
+\[
+  \sum_{\alpha \,:\, \sum_j \alpha_j w_j = u} \kappa_\alpha \prod_{j=1}^r (a_{F_j,p}\, a_{F_j,q})^{\alpha_j} \;=\; 0
+\]
+for every $u$. By~\eqref{eq:scalar-cancel}, $\gamma_u := \prod_j (a_{F_j,p} a_{F_j,q})^{\alpha_j} \in \Qbar(\pi)^\times$ is constant across all $\alpha$ in the $u$-class. Dividing by $\gamma_u \neq 0$ gives $\sum_{\sum \alpha_j w_j = u} \kappa_\alpha = 0$, so choosing one representative $\alpha^{(u)}$ per class writes $P(Y) = \sum_u \sum_\alpha \kappa_\alpha (Y^\alpha - Y^{\alpha^{(u)}})$, where every binomial $Y^\alpha - Y^{\alpha^{(u)}}$ satisfies~\eqref{eq:fn-monomial} and hence belongs to $I_{\Qbar(\pi)}(\zeta_{F_1}(s), \dots, \zeta_{F_r}(s))$. Conversely, by Lemma~\ref{lem:artin-indep} (\eqref{eq:zeta-binomial-ideal}), $I_{\Qbar(\pi)}(\zeta_{F_1}(s), \dots, \zeta_{F_r}(s))$ is generated by the binomials $Y^\alpha - Y^\beta$ satisfying~\eqref{eq:fn-monomial}, and every such binomial vanishes at $(Z_{p,q}(F_1), \dots, Z_{p,q}(F_r))$ by~\eqref{eq:val-monomial}. This proves~\eqref{eq:ideal-equality}.
+
+For~\eqref{eq:two-val-trdeg}, the map $\ZZ^{\widehat{G}} \to \ZZ^{I_p \sqcup I_q}$ repeating coordinates in $I_p \cap I_q$ is injective by~\eqref{eq:covering}, so $\rank_{\QQ}\{w_1, \dots, w_r\} = \rank_{\QQ}\{(\dim \rho^{H_j})_{\rho \in \widehat{G}}\} = \rank_{\QQ}\{\Ind_{H_j}^G \one\}$.
+
+For~(2b), the implications $\text{(i)} \Rightarrow \text{(ii)} \Rightarrow \text{(iii)} \Rightarrow \text{(iv)}$ are immediate. Assume~(iv): $Z_{p,q}(F)$ and $Z_{p,q}(K)$ are algebraically dependent over $\Qbar(\pi)$. By~\eqref{eq:two-val-trdeg} with $r = 2$, $w_F$ and $w_K$ are $\QQ$-linearly dependent, so $\lambda w_F = \mu w_K$ for some $(\lambda, \mu) \in \QQ^2 \setminus \{(0, 0)\}$. Because $q$ is odd ($s_q = +1$), the trivial representation $\one$ belongs to $I_q$ ($m_{q,\one} = \dim \one^{(c = +1)} = 1 > 0$) with $\dim \one^{H_F} = \dim \one^{H_K} = 1$. Comparing the $(q, \one)$-coordinate of $\lambda w_F = \mu w_K$ forces $\lambda = \mu \neq 0$, hence $w_F = w_K$. By~\eqref{eq:covering}, $\dim \rho^{H_F} = \dim \rho^{H_K}$ for all $\rho \in \widehat{G}$, so $\zeta_F(s) \equiv \zeta_K(s)$ by~\eqref{eq:artin-fact}, proving $\text{(iv)} \Rightarrow \text{(i)}$.
+
+For~(2c), if $F$ is totally real then $d_{2k}(F) = 0$ so $\zeta_F(2k) \in \Qbar(\pi)^\times$ by the Siegel--Klingen theorem~\cite{Sie37,Kli62,Sie69}; if $F$ is imaginary quadratic then $\zeta_F(2k+1) = \zeta(2k+1) L(2k+1, \chi_F)$ with $L(2k+1, \chi_F) \in \Qbar(\pi)^\times$ (since $\chi_F(-1) = -1$ makes $s = 2k+1$ critical for $\chi_F$), so $\zeta_F(2k+1)/\zeta_{\QQ}(2k+1) \in \Qbar(\pi)^\times$.
+
+\medskip
+\emph{(3)} Take $r = 1$ ($F_1 = F$) and any finite subset $S \subset \{n \ge 2 : d_n(F) > 0\}$. For each $n \in S$, $d_n(F) = \sum_{\rho \in I_n} m_{n,\rho} \dim \rho^{H_F} > 0$, so $(\dim \rho^{H_F})_{\rho \in I_n}$ is nonzero of rank~$1$. Likewise, when $r_1 + r_2 > 1$, $\dim W_1^{H_F} = r_1 + r_2 - 1 > 0$, so $(\dim \rho^{H_F})_{\rho \in I_1}$ is nonzero of rank~$1$. By~(1), the transcendence degree over $\Qbar(\pi)$ equals $|S|$ (respectively $|S| + 1$), giving algebraic independence over $\Qbar(\pi)$ and hence over $\Qbar$ jointly with $\pi$ (since $\pi$ is transcendental).
+
+\medskip
+\emph{(4)} For each $\rho \in \widehat{G}$, $m_{n,\rho} = \frac{1}{2}(\chi_\rho(1) + s_n \chi_\rho(c))$ is rational and hence constant on $\Gal(\Qbar/\QQ)$-orbits; thus $I_n$ is a union of complete Galois orbits $\mathcal{O} \subseteq I_n$. Because $\dim \rho^H = |H|^{-1} \sum_{h \in H} \chi_\rho(h)$ is rational, the column $(\dim \rho^H)_{H \le G}$ is constant on each orbit $\mathcal{O}$, bounding the rank above by the number of Galois orbits in $I_n$. Conversely, suppose a linear combination $\psi = \sum_{\mathcal{O} \subseteq I_n} \lambda_{\mathcal{O}} \sum_{\rho \in \mathcal{O}} \chi_\rho$ satisfies $\sum_{h \in H} \psi(h) = 0$ for every cyclic subgroup $H \le G$. Because raising a generator of $H$ to any power coprime to $|H|$ acts on character values by a cyclotomic Galois automorphism, $\psi$ is constant on the set of generators of $H$. Partitioning $H$ into the generator sets of its subgroups and inducting on $|H|$ gives $\psi(g) = 0$ for all $g \in G$; orthogonality of irreducible characters forces $\lambda_{\mathcal{O}} = 0$ for every $\mathcal{O}$. Hence the rank equals the number of Galois orbits in $I_n$, attained already by cyclic $H \le G$.
+
+For $Z_{p,q}(L^H)$, by~\eqref{eq:two-val-trdeg} the transcendence degree equals $\rank_{\QQ}\{\Ind_H^G \one : H \le G\}$. Every permutation character $\Ind_H^G \one$ is constant on generators of conjugate cyclic subgroups; evaluating the permutation characters of representatives $C_i \le G$ for the conjugacy classes of cyclic subgroups on generators $g_j$ of $C_j = \langle g_j \rangle$ (ordered by $|C_i|$) produces a triangular matrix (since $x^{-1} g_j x \in C_i$ implies $x^{-1} C_j x \subseteq C_i$, forcing $|C_j| \le |C_i|$ with equality if and only if $i = j$) with nonzero diagonal entries $[N_G(C_i) : C_i]$, proving that the rank equals the number of conjugacy classes of cyclic subgroups of $G$, attained already by cyclic subgroups of $G$ (matching the rational character dimension in Artin's induction theorem~\cite{Art31}).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:linear-tower}]
+\emph{(1)} Keep the notation of Theorem~\ref{thm:main-two-value}(2) with $p$ even and $q$ odd. Each $Z_{p,q}(F_j) = (a_{F_j,p} a_{F_j,q}) D^{w_j}$ has nonzero scalar prefactor $a_{F_j,p} a_{F_j,q} \in \Qbar(\pi)^\times$ and exponent vector $w_j \in \ZZ_{\ge 0}^{I_p \sqcup I_q}$ whose $(q, \one)$-coordinate is $\dim \one^{H_j} = 1 \neq 0$. Because $\zeta_{F_i}(s) \not\equiv \zeta_{F_j}(s)$ for $i \neq j$, the exponent vectors $0, w_1, \dots, w_r$ are pairwise distinct by~\eqref{eq:covering} and~\eqref{eq:artin-fact}. By algebraic independence of $\{D_{p,\rho}\} \sqcup \{D_{q,\rho}\}$ over $\Qbar(\pi)$, distinct monomials $1, D^{w_1}, \dots, D^{w_r}$ are linearly independent over $\Qbar(\pi)$, proving linear independence of $\{1, Z_{p,q}(F_1), \dots, Z_{p,q}(F_r)\}$. When $F_1, \dots, F_r$ are totally real and $q \ge 3$ is odd, taking $p = 2$ gives $\zeta_{F_j}(2) \in \Qbar(\pi)^\times$~\cite{Sie37,Kli62,Sie69}, so rescaling $Z_{2,q}(F_j) = \zeta_{F_j}(2)\zeta_{F_j}(q)$ by $\zeta_{F_j}(2)^{-1} \in \Qbar(\pi)^\times$ preserves linear independence over $\Qbar(\pi)$.
+
+\medskip
+\emph{(2)} For two Galois fields $F, K/\QQ$ inside $L = FK$ with $G = \Gal(L/\QQ)$, the normal subgroups $H_F = \Gal(L/F)$ and $H_K = \Gal(L/K)$ equal the kernels of $\Ind_{H_F}^G \one$ and $\Ind_{H_K}^G \one$ respectively, so $\zeta_F(s) \equiv \zeta_K(s) \iff H_F = H_K \iff F = K$, and Theorem~\ref{thm:main-two-value}(2b) gives the two-field equivalence.
+
+For a general ordered family $F_1, \dots, F_r$ satisfying $F_j \not\subseteq N_{j-1}$ for all $1 \le j \le r$, let $L/\QQ$ be the Galois closure of $F_1 \cdots F_r$, $G = \Gal(L/\QQ)$, $H_0 = G$ ($F_0 = \QQ$), $H_j = \Gal(L/F_j)$, and $U_{j-1} = \Gal(L/N_{j-1}) \trianglelefteq G$. Because $F_j \not\subseteq N_{j-1}$, we have $U_{j-1} \not\subseteq H_j$; choose $g_j \in U_{j-1} \setminus H_j$. Since $U_{j-1} \trianglelefteq G$ fixes the Galois closure $N_{j-1} \supseteq F_0 F_1 \cdots F_{j-1}$, $g_j$ fixes every conjugate of $F_i$ ($0 \le i < j$), hence lies in every conjugate of $H_i$ and fixes every coset in $G/H_i$. Thus the permutation character $\theta_i := \Ind_{H_i}^G \one$ satisfies $\theta_i(1) - \theta_i(g_j) = 0$ for all $0 \le i < j$, whereas $g_j \notin H_j$ moves the identity coset $1 \cdot H_j \in G/H_j$, giving $\theta_j(1) - \theta_j(g_j) > 0$. Applying the linear functionals $\lambda_0(\chi) := \chi(1)$ and $\lambda_j(\chi) := \chi(1) - \chi(g_j)$ ($1 \le j \le r$) to $(\theta_0, \theta_1, \dots, \theta_r)$ yields an upper-triangular $(r + 1) \times (r + 1)$ matrix with strictly positive diagonal $(\theta_0(1), \theta_1(1) - \theta_1(g_1), \dots, \theta_r(1) - \theta_r(g_r))$. Hence $\theta_0, \theta_1, \dots, \theta_r$ are $\QQ$-linearly independent, and Theorem~\ref{thm:main-two-value}(2a) (\eqref{eq:two-val-trdeg}) proves that $Z_{p,q}(\QQ), Z_{p,q}(F_1), \dots, Z_{p,q}(F_r)$ are algebraically independent over $\Qbar(\pi)$.
+\end{proof}
+
+\section{Worked examples and structural edge cases}
+\label{sec:examples}
+
+We first prove Proposition~\ref{prop:a4-sharpness}, showing that the normal-closure separation condition in Corollary~\ref{cor:linear-tower}(2) cannot be relaxed to step-by-step Galois towers, and then record four structural examples illustrating the sharpness of Theorem~\ref{thm:main-two-value}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  x=0.95cm, y=1.0cm,
+  font=\footnotesize,
+  >=Stealth,
+  fbox/.style={draw, rounded corners=2.5pt, minimum width=1.64cm, minimum height=0.56cm, inner sep=2.2pt, align=center, font=\fontsize{6.0}{7.0}\selectfont}
+]
+\definecolor{okGreenFill}{HTML}{D4EDDC}
+\definecolor{okGreenEdge}{HTML}{1E6B3C}
+\definecolor{warnRedFill}{HTML}{F7D4D4}
+\definecolor{warnRedEdge}{HTML}{9E2A2B}
+\definecolor{blueFill}{HTML}{DCE8F5}
+\definecolor{blueEdge}{HTML}{1F5C99}
+
+\begin{scope}[xshift=0cm]
+  \node[anchor=base, font=\scriptsize\bfseries] at (3.60, 5.96) {\strut (a) Normal-closure separation $F_j \not\subseteq N_{j-1}$ (Cor.\ 1.3(2))};
+
+  \node[fbox, fill=blueFill, draw=blueEdge] (q0) at (1.02, 1.84) {$F_0 = \mathbb{Q}$\\{\tiny $H_0 = G$}};
+  \node[fbox, fill=okGreenFill, draw=okGreenEdge] (f1) at (1.02, 3.00) {$F_1 \not\subseteq \mathbb{Q}$\\{\tiny $g_1 \in G \setminus H_1$}};
+  \node[fbox, fill=okGreenFill, draw=okGreenEdge] (f2) at (1.02, 4.16) {$F_2 \not\subseteq N_1$\\{\tiny $g_2 \in U_1 \setminus H_2$}};
+  \node[fbox, fill=okGreenFill, draw=okGreenEdge] (fr) at (1.02, 5.38) {$F_r \not\subseteq N_{r-1}$\\{\tiny $g_r \in U_{r-1} \setminus H_r$}};
+
+  \draw[->, thick, okGreenEdge] (q0.north) -- (f1.south);
+  \draw[->, thick, okGreenEdge] (f1.north) -- (f2.south);
+  \draw[dotted, thick, okGreenEdge] (f2.north) -- (fr.south);
+
+  \draw[rounded corners=3pt, draw=okGreenEdge!75, fill=okGreenFill!25, line width=0.75pt] (2.42, 1.54) rectangle (7.20, 5.68);
+  \node[anchor=north, font=\fontsize{6.5}{7.5}\selectfont\bfseries, text=okGreenEdge] at (4.81, 5.58) {Upper-Triangular Witness Matrix};
+  \node[anchor=north, font=\fontsize{5.6}{6.6}\selectfont, text=black!75] at (4.81, 5.18) {$\lambda_0(\chi) = \chi(1),\;\; \lambda_j(\chi) = \chi(1) - \chi(g_j)$};
+
+  \node[align=center, font=\scriptsize] at (4.81, 3.68) {%
+    $\begin{pmatrix}
+      1 & * & * & \cdots \\
+      0 & {>}0 & * & \cdots \\
+      0 & 0 & {>}0 & \cdots \\
+      0 & 0 & 0 & {>}0
+    \end{pmatrix}$%
+  };
+
+  \node[align=center, font=\fontsize{5.6}{6.8}\selectfont, text=black!80] at (4.81, 2.12) {%
+    $g_j \in U_{j-1} = \operatorname{Gal}(L/N_{j-1}) \trianglelefteq G$\\
+    fixes all $G/H_i$ ($i < j$), moves $1 \cdot H_j$%
+  };
+
+  \draw[rounded corners=2.5pt, draw=okGreenEdge, fill=okGreenFill!65, line width=0.8pt] (0.0, 0.00) rectangle (7.20, 1.28);
+  \node[align=center, font=\fontsize{5.8}{7.1}\selectfont, text=okGreenEdge!85!black] at (3.60, 0.64) {%
+    \textbf{Full Rank $\implies$ Full Algebraic Independence:}\\[1.5pt]
+    $\theta_0,\theta_1,\dots,\theta_r$ are $\mathbb{Q}$-linearly independent\\
+    $\implies Z_{p,q}(\mathbb{Q}), Z_{p,q}(F_1), \dots, Z_{p,q}(F_r)$ alg.\ indep.\ over $\overline{\mathbb{Q}}(\pi)$%
+  };
+\end{scope}
+
+\begin{scope}[xshift=7.70cm]
+  \node[anchor=base, font=\scriptsize\bfseries] at (3.75, 5.96) {\strut (b) $A_4$ tower counterexample (Prop.\ 1.4)};
+
+  \node[fbox, fill=blueFill, draw=blueEdge, minimum width=2.36cm] (a0) at (1.20, 1.84) {$\mathbb{Q}$ (deg $1$)\\{\tiny $H_0 = A_4$}};
+  \node[fbox, fill=blueFill, draw=blueEdge, minimum width=2.36cm] (a1) at (1.20, 3.00) {$F_1 = L^{V_4}$ (deg $3$)\\{\tiny $V_4 \trianglelefteq A_4$ (Galois)}};
+  \node[fbox, fill=warnRedFill, draw=warnRedEdge, line width=0.9pt, minimum width=2.36cm] (a2) at (1.20, 4.16) {$F_2 = L^{C_2}$ (deg $6$)\\{\tiny $C_2 \ntrianglelefteq A_4$ (non-Gal.)}};
+  \node[fbox, fill=warnRedFill, draw=warnRedEdge, line width=0.9pt, minimum width=2.36cm] (a3) at (1.20, 5.38) {$L = L^{\{1\}}$ (deg $12$)\\{\tiny $L = N_2$ (closure)}};
+
+  \draw[->, thick, blueEdge] (a0.north) -- (a1.south) node[midway, left=2.5pt, font=\tiny] {$3$};
+  \draw[->, thick, warnRedEdge] (a1.north) -- (a2.south) node[midway, left=2.5pt, font=\tiny] {$2$};
+  \draw[->, thick, warnRedEdge] (a2.north) -- (a3.south) node[midway, left=2.5pt, font=\tiny] {$2$};
+
+  \draw[rounded corners=3pt, draw=warnRedEdge!75, fill=warnRedFill!25, line width=0.75pt] (2.86, 1.54) rectangle (7.50, 5.68);
+  \node[anchor=north, align=center, font=\fontsize{6.0}{7.0}\selectfont\bfseries, text=warnRedEdge] at (5.18, 5.58) {Permutation Characters of $A_4$\\[-1pt]{\fontsize{4.9}{5.7}\selectfont\normalfont on $(1,\; V_4{\setminus}\{1\},\; C_3^{+},\; C_3^{-})$ (4 classes)}};
+
+  \node[align=left, font=\fontsize{5.6}{7.8}\selectfont] at (5.18, 3.84) {%
+    $\theta_0 = (\phantom{1}1,\; 1,\; 1,\; 1)$ \;\; ($\mathbb{Q}$)\\
+    $\theta_1 = (\phantom{1}3,\; 3,\; 0,\; 0)$ \;\; ($F_1$, Galois)\\
+    $\theta_2 = (\phantom{1}6,\; 2,\; 0,\; 0)$ \;\; ($F_2$, non-Galois)\\
+    $\theta_3 = (12,\; 0,\; 0,\; 0)$ \;\; ($L = N_2$)%
+  };
+
+  \node[draw=warnRedEdge, fill=white, rounded corners=2pt, inner xsep=3.5pt, inner ysep=2.2pt, align=center, font=\fontsize{5.7}{6.7}\selectfont, text=warnRedEdge] at (5.18, 2.18) {%
+    $L \subseteq N_2$ violates $F_3 \not\subseteq N_2$:\\[1pt]
+    $\mathbf{3\theta_2 = 2\theta_1 + \theta_3}$ \; (rank $3 < 4$)%
+  };
+
+  \draw[rounded corners=2.5pt, draw=warnRedEdge, fill=warnRedFill!65, line width=0.8pt] (0.0, 0.00) rectangle (7.50, 1.28);
+  \node[align=center, font=\fontsize{5.8}{7.1}\selectfont, text=warnRedEdge!90!black] at (3.75, 0.64) {%
+    \textbf{Exact Binomial Relation Along Strict Tower:}\\[1.5pt]
+    $\zeta_{F_2}(s)^3 = \zeta_{F_1}(s)^2 \zeta_L(s) \implies Z_{p,q}(F_2)^3 = Z_{p,q}(F_1)^2 Z_{p,q}(L)$\\
+    {\color{black!75}Step-by-step normality does not suffice without $F_j \not\subseteq N_{j-1}$.}%
+  };
+\end{scope}
+
+\end{tikzpicture}
+\caption{Normal-closure separation in Corollary~\ref{cor:linear-tower}(2) versus the step-by-step normal $A_4$ counterexample in Proposition~\ref{prop:a4-sharpness}. Left: when $F_j \not\subseteq N_{j-1}$ at every step, choosing $g_j \in \Gal(L/N_{j-1}) \setminus H_j$ produces an upper-triangular character-difference matrix with strictly positive diagonal, forcing algebraic independence of $Z_{p,q}(\QQ), Z_{p,q}(F_1), \dots, Z_{p,q}(F_r)$ over $\Qbar(\pi)$. Right: in the step-by-step Galois $A_4$-tower $\QQ \subsetneq F_1 = L^{V_4} \subsetneq F_2 = L^{C_2} \subsetneq L$, the normal closure of $F_2$ already equals $L$, collapsing $3\theta_2 = 2\theta_1 + \theta_3$ and forcing $Z_{p,q}(F_2)^3 = Z_{p,q}(F_1)^2 Z_{p,q}(L)$.}
+\label{fig:tower-a4}
+\end{figure}
+
+\begin{proof}[Proof of Proposition~\ref{prop:a4-sharpness}]
+Let $F_1 := \QQ(\zeta_7 + \zeta_7^{-1})$ be the maximal real subfield of $\QQ(\zeta_7)$, a totally real cyclic cubic extension of $\QQ$ with Galois group $C_3$, and let $u_1, u_2, u_3$ be the three real conjugates of the unit $u := \zeta_7 + \zeta_7^{-1}$ (which is a root of $x^3 + x^2 - 2x - 1 = 0$, so $u_1 u_2 u_3 = 1$). Evaluating $2\cos(2\pi k/7)$ for $k = 1, 2, 3$ gives signs $(+, -, -)$, so the signs of $(u_1, u_2, u_3)$ across the three real embeddings of $F_1$ are the three cyclic permutations of $(+, -, -)$. Since the sign vectors $(+, -, -)$, $(-, +, -)$, $(-, -, +)$ span a $2$-dimensional $\FF_2$-subspace of $\{\pm 1\}^3$, the square classes of $u_1, u_2, u_3$ in $F_1^\times / (F_1^\times)^2$ satisfy $u_1 u_2 u_3 = 1$ and generate a subgroup of rank~$2$.
+
+Set $L := F_1(\sqrt{u_1}, \sqrt{u_2}, \sqrt{u_3})$. By Kummer theory, $\Gal(L/F_1) \cong V_4 = C_2 \times C_2$, and $L/\QQ$ is Galois because $\{u_1, u_2, u_3\}$ is $\Gal(F_1/\QQ)$-stable. By Sylow's theorem (since $\gcd(4, 3) = 1$), an element of order~$3$ supplies a splitting section $C_3 \hookrightarrow G := \Gal(L/\QQ)$, and $\Gal(F_1/\QQ)$ permutes the three quadratic subfields $F_1(\sqrt{u_i})$ of $L/F_1$ transitively, so $G \cong V_4 \rtimes C_3 \cong A_4$.
+
+Choose $C_2 := \Gal(L/F_1(\sqrt{u_1})) < V_4 < A_4$ of order~$2$ and put $F_2 := L^{C_2} = F_1(\sqrt{u_1}) = \QQ(\sqrt{u_1})$, $F_3 := L$ (Figure~\ref{fig:tower-a4}, right). Each step in the strictly nested tower $\QQ \subsetneq F_1 \subsetneq F_2 \subsetneq L$ is Galois ($[F_1:\QQ] = 3$, $[F_2:F_1] = 2$, $[L:F_2] = 2$), yet the normal closure of $F_2$ over $\QQ$ is already $L$ because $C_2$ is not normal in $A_4$ and its core is trivial. Computing the permutation characters $\theta_1 = \Ind_{V_4}^{A_4}\one$, $\theta_2 = \Ind_{C_2}^{A_4}\one$, and $\theta_3 = \Ind_{\{1\}}^{A_4}\one$ on the four conjugacy classes of $A_4$---the identity, the three involutions in $V_4$, and the two classes of $3$-cycles---gives:
+\[
+  \theta_1 = (3, 3, 0, 0),
+  \qquad
+  \theta_2 = (6, 2, 0, 0),
+  \qquad
+  \theta_3 = (12, 0, 0, 0).
+\]
+Hence $3\theta_2 = (18, 6, 0, 0) = 2\theta_1 + \theta_3$ (the classical $A_4$ Brauer--Kuroda relation; cf.~\cite{BD15} and~\cite[\S2]{BdS13}). By~\eqref{eq:artin-fact}, $\zeta_{F_2}(s)^3 = \zeta_{F_1}(s)^2 \zeta_L(s)$ identically on $\CC$, and evaluating at $s = p$ and $s = q$ yields~\eqref{eq:a4-relation}.
+\end{proof}
+
+\begin{example}[Totally real fields ($c = 1$)]
+When $L$ is totally real, $c = 1$ acts trivially on every $\rho \in \widehat{G}$. For even $p \ge 2$, $W_p = 0$ and $I_p = \emptyset$, so the product in~\eqref{eq:subfield-zeta} is empty and $\zeta_F(p) = a_{F,p} \in \Qbar(\pi)^\times$~\cite{Sie37,Kli62,Sie69}. For odd $q \ge 3$, $W_q = \QQ[G]$ and $I_q = \widehat{G}$, so $I_p \cup I_q = \widehat{G}$ still holds and the single odd value $\zeta_F(q)$ already captures the full Artin factorization up to $\Qbar(\pi)^\times$ (giving the totally real specialization in Corollary~\ref{cor:linear-tower}(1)).
+\end{example}
+
+\begin{example}[Mixed-signature non-Galois cubic {$F = \QQ(\sqrt[3]{2})$}]
+Let $F = \QQ(\sqrt[3]{2}) \subset \RR$ and $L = \QQ(\sqrt[3]{2}, \zeta_3)$ ($\zeta_3 = e^{2\pi i/3}$), so $G = \Gal(L/\QQ) \cong S_3$, $H = \Gal(L/F) = \langle c \rangle \cong C_2$ (with $c = (23)$), and $\widehat{S_3} = \{\one, \sgn, V_2\}$. Here $I_2 = \{\sgn, V_2\}$ (since $m_{2,\one} = 0$, $m_{2,\sgn} = 1$, $m_{2,V_2} = 1$) and $I_3 = \{\one, V_2\}$ (since $m_{3,\one} = 1$, $m_{3,\sgn} = 0$, $m_{3,V_2} = 1$). Because $\dim(\one^H, \sgn^H, V_2^H) = (1, 0, 1)$, we match $d_2(F) = 1$, $d_3(F) = 2$, and Theorem~\ref{thm:wedderburn-factorization}(2) gives
+\[
+  \zeta_F(2) = a_{F,2}\, D_{2,V_2},
+  \qquad
+  \zeta_F(3) = a_{F,3}\, D_{3,\one}\, D_{3,V_2},
+\]
+mirroring $\zeta_F(s) = \zeta(s) L(V_2, s)$, while Theorem~\ref{thm:main-two-value}(3) shows that $\{\pi, \Reg(F), \zeta_F(2), \zeta_F(3), \zeta_F(4), \dots\}$ is algebraically independent over $\Qbar$.
+\end{example}
+
+\begin{example}[Arithmetically equivalent non-isomorphic degree-$7$ fields~\cite{Per77}]
+In Perlis's minimal example with $G = \GL_3(\FF_2)$ ($|G| = 168$), the stabilizer $H_1$ of a nonzero vector in $\FF_2^3$ and the stabilizer $H_2$ of a $2$-dimensional subspace in $\FF_2^3$ are non-conjugate subgroups of index~$7$ with isomorphic permutation representations $\Ind_{H_1}^G \one \cong \Ind_{H_2}^G \one$. Their fixed fields $F_1 = L^{H_1}$ and $F_2 = L^{H_2}$ are non-isomorphic yet satisfy $\zeta_{F_1}(s) \equiv \zeta_{F_2}(s)$ and $Z_{p,q}(F_1) = Z_{p,q}(F_2)$, confirming that $Z_{p,q}(F)$ detects \emph{exact arithmetical equivalence} rather than field isomorphism.
+\end{example}
+
+\begin{example}[Role of Lemma~\ref{lem:artin-indep} and the trivial constituent $\one \in I_q$]
+Two structural mechanisms make Theorem~\ref{thm:main-two-value}(2) sharp. First, an additive relation $f_1(s) + f_2(s) = f_3(s)$ among analytic functions would not persist after forming products $f_j(p) f_j(q)$; Lemma~\ref{lem:artin-indep} proves via Chebotarev density and Dirichlet-series uniqueness that $I_{\CC}(\zeta_{F_1}(s), \dots, \zeta_{F_r}(s))$ is purely binomial, sealing the converse inclusion in~\eqref{eq:ideal-equality}. Second, because $q$ is odd, $\one \in I_q$ has $\dim \one^H = 1$ for every subgroup $H \le G$; hence any linear dependence $\lambda w_F = \mu w_K$ between two exponent vectors forces $\lambda = \mu \neq 0$ and $w_F = w_K$, upgrading the ratio test ($Z_{p,q}(F)/Z_{p,q}(K)$ algebraic over $\Qbar(\pi)$) all the way to arbitrary algebraic dependence of $Z_{p,q}(F)$ and $Z_{p,q}(K)$ over $\Qbar(\pi)$.
+\end{example}
+
+\section{Discussion}
+\label{sec:discussion}
+
+Theorem~\ref{thm:main-two-value} and Theorem~\ref{thm:wedderburn-factorization} convert the companion preprint's proof~\cite{Goe26a} of Grothendieck's period conjecture for mixed Tate motives into a complete algebraic dictionary between polynomial relations among integer Dedekind zeta values and Artin character relations among Dedekind zeta functions. Because opposite-parity integers $p, q \ge 2$ together see both complex-conjugation eigenspaces of every irreducible Galois representation ($I_p \cup I_q = \widehat{G}$), the two-value product $Z(F) = \zeta_F(2)\zeta_F(3)$ captures the entire binomial relation ideal of $(\zeta_{F_1}(s), \dots, \zeta_{F_r}(s))$ without loss of information, while Proposition~\ref{prop:a4-sharpness} shows that the normal-closure hypothesis in Corollary~\ref{cor:linear-tower}(2) cannot be relaxed to step-by-step normality (though normal-closure separation is sufficient rather than necessary, as the $S_3$-tower $\QQ \subset \QQ(\sqrt[3]{2}) \subset \QQ(\sqrt[3]{2}, \zeta_3)$ illustrates).
+
+First, Theorem~\ref{thm:main-two-value} is strictly qualitative: it inherits the qualitative nature of the period orbit bound underlying~\cite{Goe26a}, guaranteeing that $Z(F) \neq Z(K)$ whenever $F$ and $K$ are not arithmetically equivalent without producing an explicit formula for the separation. Although Hermite--Minkowski finiteness and interval arithmetic yield a computable positive minimum of $|Z(F) - Z(K)|$ across all non-arithmetically-equivalent pairs of bounded degree $d$ and discriminant $B$, an explicit a priori quantitative bound---and quantitative transcendence measures---remain open:
+
+\begin{question}[Explicit quantitative separation and transcendence measures for $Z(F)$]
+\label{q:effective-sep}
+Given pairwise non-arithmetically-equivalent number fields $F_1, \dots, F_r$ of degrees at most $d$ and discriminants bounded by $B$, can one establish an explicit a priori quantitative lower bound on $|Z(F_1) - Z(F_2)|$ and on $|P(Z(F_1), \dots, Z(F_r))|$ for a nonzero polynomial $P \in \ZZ[\pi, Y_1, \dots, Y_r]$ of degree $\delta$ and height $h$ outside $I_{\Qbar(\pi)}(\zeta_{F_1}(s), \dots, \zeta_{F_r}(s))$ in terms of $d, B, \delta$, and $h$?
+\end{question}
+
+Second, Theorem~\ref{thm:main-two-value}(2c) proves that no single parity suffices for the \emph{ratio} or \emph{algebraic-dependence} criteria over $\Qbar(\pi)$. In fact, even strict \emph{numerical equality} $\zeta_F(n) = \zeta_K(n)$ at a single integer $n \ge 2$ fails to recognize arithmetical equivalence at both $n = 2$ and $n = 3$:
+
+\begin{remark*}[Exact single-value numerical collisions at $n = 2$ and $n = 3$]
+Arithmetic coincidences among generalized Bernoulli numbers produce non-arithmetically-equivalent biquadratic pairs of equal discriminant with identical single zeta values at both parities:
+\begin{itemize}
+\item At $n = 2$: let $F = \QQ(\sqrt{2}, \sqrt{165})$ and $K = \QQ(\sqrt{6}, \sqrt{110})$. Both are totally real biquadratic fields of discriminant $\Delta_F = \Delta_K = 1{,}742{,}400 = 1320^2$, with quadratic subfield discriminants $(8, 165, 1320)$ and $(24, 165, 440)$ respectively. Their generalized Bernoulli numbers $B_{2,\chi}$ are $(2, 176, 4944)$ and $(12, 176, 824)$, sharing the exact product $1{,}740{,}288$; hence $\zeta_F(2) = \zeta_K(2) = \frac{103}{816750}\pi^8$. Yet $\ell = 7$ splits completely in $F$ ($(\frac{8}{7}) = (\frac{165}{7}) = 1$) and does not split completely in $K$ ($(\frac{24}{7}) = -1$), so $\zeta_F(s) \not\equiv \zeta_K(s)$.
+\item At $n = 3$: let $F = \QQ(i, \sqrt{-1595})$ and $K = \QQ(\sqrt{-11}, \sqrt{-145})$. Both are totally complex biquadratic fields sharing the real quadratic subfield $\QQ(\sqrt{1595})$ (discriminant $6380$) and discriminant $\Delta_F = \Delta_K = 40{,}704{,}400 = 6380^2$. Their odd quadratic conductors $(-4, -1595)$ and $(-11, -580)$ have identical product $4 \cdot 1595 = 11 \cdot 580 = 6380$, and their generalized Bernoulli values $B_{3,\chi}$ satisfy $\frac{3}{2} \cdot 4{,}551{,}840 = 18 \cdot 379{,}320 = 6{,}827{,}760$; hence $\zeta_F(3) = \zeta_K(3)$. Yet $\ell = 13$ splits completely in $F$ ($(\frac{-4}{13}) = (\frac{-1595}{13}) = 1$) and not in $K$ ($(\frac{-11}{13}) = -1$), so $\zeta_F(s) \not\equiv \zeta_K(s)$.
+\end{itemize}
+\end{remark*}
+
+\begin{question}[Classification of single-value collisions $\zeta_F(n) = \zeta_K(n)$]
+\label{q:single-value}
+By Theorem~\ref{thm:main-two-value}(1), any single-value collision $\zeta_F(n) = \zeta_K(n)$ between non-arithmetically-equivalent fields requires matching exponent vectors on $I_n$ and $a_{F,n} = a_{K,n}$. Do such collisions exist for every integer $n \ge 2$ (and in arbitrarily large finite families at fixed $n$), or do higher-weight collisions become sporadic or finite?
+\end{question}
+
+Third, Theorem~\ref{thm:wedderburn-factorization} constructs the generic Artin--Borel block determinants $D_{n,\rho}$ directly from the Wedderburn splitting of Borel's regulator over $\Qbar$, bypassing Gross's conjecture~\cite{Gro05} and Beilinson's conjecture with coefficients for Artin motives---neither of which is needed anywhere in this paper. Two substantial cases are already unconditionally known: (i) for a $1$-dimensional primitive Dirichlet character $\chi \in I_n$ of conductor $N$ (descending from $L = \QQ(\zeta_N)$), evaluating $\eta_n$ on the $\chi$-isotypic cyclotomic element $\sum_{a \in (\ZZ/N\ZZ)^\times} \chi^{-1}(a)\sigma_a(\ell_n(\zeta_N))$ produces $\tau(\chi^{-1})L(\chi, n)$ up to an algebraic scalar (the even-weight imaginary-part projection contributing $1/i$) by Beilinson's theorem for abelian fields~\cite[Corollary~9.6]{HW98}, matching $D_{n,\chi}$ with $L(\chi, n)$ up to $\Qbar(\pi)^\times$; and (ii) for any $\Gal(\Qbar/\QQ)$-orbit $\mathcal{O} \subseteq I_n$, rational permutation-character spanning (Theorem~\ref{thm:main-two-value}(4)) together with~\eqref{eq:subfield-zeta} and~\eqref{eq:artin-fact} already identifies the Galois-orbit product $\prod_{\rho \in \mathcal{O}} D_{n,\rho}$ with $\prod_{\rho \in \mathcal{O}} L(\rho, n)$ up to $\Qbar(\pi)^\times$, covering every rational-valued irreducible $\rho \in I_n$ individually. Connecting individual non-rational nonabelian block determinants $D_{n,\rho}$ to Artin $L$-values (and to the $K$-equivalence of Komiya~\cite{Kom26}) motivates a final question:
+
+\begin{question}[Nonabelian Artin $L$-value identification of generic Artin--Borel block determinants]
+\label{q:artin-l-values}
+For a finite Galois extension $L/\QQ$ with $G = \Gal(L/\QQ)$, an integer $n \ge 2$, and a non-rational nonabelian irreducible representation $\rho \in I_n$, does Gross's / Beilinson's conjecture for Artin motives~\cite{Gro05} identify the individual block determinant $D_{n,\rho}$ of Theorem~\ref{thm:wedderburn-factorization} up to a factor in $\Qbar(\pi)^\times$ with $L(\rho, n)$, thereby transferring Theorem~\ref{thm:wedderburn-factorization}(1) directly to joint algebraic independence of individual non-critical nonabelian Artin $L$-values $\{L(\rho, n) : n \in S,\ \rho \in I_n\}$ over $\Qbar(\pi)$?
+\end{question}
+
+\section*{Acknowledgments}
+
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{CdSLMS19}
+\raggedright
+\setlength{\itemsep}{0.3pt}
+\setlength{\parskip}{0pt}
+
+\bibitem[And04]{And04}
+Y.~Andr\'e, \emph{Une introduction aux motifs (motifs purs, motifs mixtes, p\'eriodes)}, Panoramas et Synth\`eses \textbf{17}, Soci\'et\'e Math\'ematique de France, Paris, 2004.
+
+\bibitem[Art24]{Art24}
+E.~Artin, \emph{\"Uber eine neue Art von $L$-Reihen}, Abh. Math. Sem. Univ. Hamburg \textbf{3} (1924), 89--108.
+
+\bibitem[Art31]{Art31}
+E.~Artin, \emph{Die gruppentheoretische Struktur der Diskriminanten algebraischer Zahlk\"orper}, J. Reine Angew. Math. \textbf{164} (1931), 1--11.
+
+\bibitem[BdS13]{BdS13}
+A.~Bartel and B.~de Smit, \emph{Index formulae for integral Galois modules}, J. Lond. Math. Soc. (2) \textbf{88} (2013), no.~3, 845--859 (\texttt{arXiv:1105.3876}).
+
+\bibitem[BD15]{BD15}
+A.~Bartel and T.~Dokchitser, \emph{Brauer relations in finite groups}, J. Eur. Math. Soc. (JEMS) \textbf{17} (2015), no.~10, 2473--2512 (\texttt{arXiv:1103.2047}).
+
+\bibitem[BG02]{BG02}
+J.~I.~Burgos Gil, \emph{The Regulators of Beilinson and Borel}, CRM Monograph Series \textbf{15}, Amer. Math. Soc., Providence, RI, 2002.
+
+\bibitem[Bor74]{Bor74}
+A.~Borel, \emph{Stable real cohomology of arithmetic groups}, Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{7} (1974), no.~2, 235--272.
+
+\bibitem[Bor77]{Bor77}
+A.~Borel, \emph{Cohomologie de $\mathrm{SL}_n$ et valeurs de fonctions z\^eta aux points entiers}, Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) \textbf{4} (1977), no.~4, 613--636.
+
+\bibitem[Bor80]{Bor80}
+A.~Borel, \emph{Errata: ``Cohomologie de $\mathrm{SL}_n$ et valeurs de fonctions z\^eta aux points entiers''}, Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) \textbf{7} (1980), no.~2, 373.
+
+\bibitem[Bro12]{Bro12}
+F.~Brown, \emph{Mixed Tate motives over $\ZZ$}, Ann. of Math. (2) \textbf{175} (2012), no.~2, 949--976 (\texttt{arXiv:1102.1312v1}).
+
+\bibitem[Car80]{Car80}
+J.~A.~Carlson, \emph{Extensions of mixed Hodge structures}, in \emph{Journ\'ees de G\'eom\'etrie Alg\'ebrique d'Angers, Juillet 1979}, Sijthoff \& Noordhoff, Alphen aan den Rijn, 1980, pp.~107--127.
+
+\bibitem[CdSLMS19]{CdSLMS19}
+G.~Cornelissen, B.~de Smit, X.~Li, M.~Marcolli, and H.~J.~Smit, \emph{Characterization of global fields by Dirichlet $L$-series}, Res. Number Theory \textbf{5} (2019), Art.~7.
+
+\bibitem[Che26]{Che26}
+N.~Chebotarev, \emph{Die Bestimmung der Dichtigkeit einer Menge von Primzahlen, welche zu einer gegebenen Substitutionsklasse geh\"oren}, Math. Ann. \textbf{95} (1926), 191--228.
+
+\bibitem[CMRR]{CMRR}
+S.~Charlton, A.~Matveiakin, D.~Radchenko, and D.~Rudenko, \emph{The Hopf algebra of formal multiple polylogarithms}, preprint, \texttt{arXiv:2411.15071v2}, 2025.
+
+\bibitem[CN19]{CN19}
+M.~Cimpoea\c{s} and F.~Nicolae, \emph{Independence of Artin $L$-functions}, Forum Math. \textbf{31} (2019), no.~2, 529--534 (\texttt{arXiv:1805.07990v2}).
+
+\bibitem[Cru25]{Cru25}
+J.~Cruz, \emph{Classification of totally real number fields via their zeta function, regulator, and log unit lattice}, preprint, \texttt{arXiv:2512.03432v2}, December 2025 (revised 2026).
+
+\bibitem[DG05]{DG05}
+P.~Deligne and A.~B.~Goncharov, \emph{Groupes fondamentaux motiviques de Tate mixte}, Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{38} (2005), no.~1, 1--56 (numbering follows \texttt{arXiv:math/0302267v2} unless marked journal).
+
+\bibitem[dSP94]{dSP94}
+B.~de Smit and R.~Perlis, \emph{Zeta functions do not determine class numbers}, Bull. Amer. Math. Soc. (N.S.) \textbf{31} (1994), no.~2, 213--215 (\texttt{arXiv:math/9410216}).
+
+\bibitem[Gas26]{Gas26}
+F.~Gassmann, \emph{Bemerkungen zur vorstehenden Arbeit von Hurwitz}, Math. Z. \textbf{25} (1926), 665--675.
+
+\bibitem[Goe26a]{Goe26a}
+D.~Goel, \emph{Grothendieck's (1966) Period Conjecture Holds for Mixed Tate Motives over Every Number Field}, preprint, December 2026, \texttt{hexagon:2612.01575}, \url{https://doi.org/10.5281/zenodo.25141986}
+
+\bibitem[Gon19]{Gon19}
+A.~B.~Goncharov, \emph{Motivic fundamental group of $\mathbb{G}_m - \mu_N$ and modular manifolds}, preprint, \texttt{arXiv:1910.10321v1}, 2019.
+
+\bibitem[Gro66]{Gro66}
+A.~Grothendieck, \emph{On the de Rham cohomology of algebraic varieties}, Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{29} (1966), 95--103.
+
+\bibitem[Gro05]{Gro05}
+B.~H.~Gross, \emph{On the values of Artin $L$-functions}, Pure Appl. Math. Q. \textbf{1} (2005), no.~1, 1--13.
+
+\bibitem[HMS17]{HMS17}
+A.~Huber and S.~M\"uller-Stach, \emph{Periods and Nori Motives}, with contributions by B.~Friedrich and J.~von Wangenheim, Ergeb. Math. Grenzgeb. (3) \textbf{65}, Springer, Cham, 2017.
+
+\bibitem[HW98]{HW98}
+A.~Huber and J.~Wildeshaus, \emph{Classical motivic polylogarithm according to Beilinson and Deligne}, Doc. Math. \textbf{3} (1998), 27--133; correction, \emph{ibid.} \textbf{3} (1998), 297--299.
+
+\bibitem[Kli62]{Kli62}
+H.~Klingen, \emph{\"Uber die Werte der Dedekindschen Zetafunktion}, Math. Ann. \textbf{145} (1962), 265--272.
+
+\bibitem[Kom26]{Kom26}
+R.~Komiya, \emph{On the higher algebraic $K$-groups of arithmetically equivalent number fields}, preprint, \texttt{arXiv:2607.26685v2}, August 2026.
+
+\bibitem[KRS26a]{KRS26a}
+A.~Kupers, D.~Rudenko, and I.~Sierra, \emph{The Goncharov Lie coalgebra of a field}, preprint, \texttt{arXiv:2606.23863v1}, June 2026.
+
+\bibitem[KRS26b]{KRS26b}
+A.~Kupers, D.~Rudenko, and I.~Sierra, \emph{Mixed Tate motives over number fields}, preprint, \texttt{arXiv:2608.26392v1}, August 2026.
+
+\bibitem[Nic01]{Nic01}
+F.~Nicolae, \emph{On Artin's $L$-functions. I}, J. Reine Angew. Math. \textbf{539} (2001), 179--184.
+
+\bibitem[OAI-Leo]{OAI-Leo}
+OpenAI, \emph{The conjectures of Leopoldt and Gross--Kuz'min}, preprint, December 2026, \url{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/paper.pdf}
+
+\bibitem[OAI-Mon]{OAI-Mon}
+OpenAI, \emph{Monodromy and algebraic relations among periods}, preprint, December 2026, \url{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}
+
+\bibitem[OAI-OZ]{OAI-OZ}
+OpenAI, \emph{Algebraic independence of odd zeta values}, preprint, December 2026, \url{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf}
+
+\bibitem[Per77]{Per77}
+R.~Perlis, \emph{On the equation $\zeta_K(s) = \zeta_{K'}(s)$}, J. Number Theory \textbf{9} (1977), no.~3, 342--360.
+
+\bibitem[Pra17]{Pra17}
+D.~Prasad, \emph{A refined notion of arithmetically equivalent number fields, and curves with isomorphic Jacobians}, Adv. Math. \textbf{312} (2017), 198--208.
+
+\bibitem[Sie37]{Sie37}
+C.~L.~Siegel, \emph{\"Uber die analytische Theorie der quadratischen Formen. III}, Ann. of Math. (2) \textbf{38} (1937), no.~1, 212--291.
+
+\bibitem[Sie69]{Sie69}
+C.~L.~Siegel, \emph{Berechnung von Zetafunktionen an ganzzahligen Stellen}, Nachr. Akad. Wiss. G\"ottingen Math.-Phys. Kl. II (1969), 87--102.
+
+\bibitem[Sta75]{Sta75}
+H.~M.~Stark, \emph{$L$-functions at $s = 1$. II. Artin $L$-functions with rational characters}, Adv. Math. \textbf{17} (1975), no.~1, 60--92.
+
+\bibitem[Sun85]{Sun85}
+T.~Sunada, \emph{Riemannian coverings and isospectral manifolds}, Ann. of Math. (2) \textbf{121} (1985), no.~1, 169--186.
+
+\bibitem[Tat84]{Tat84}
+J.~Tate, \emph{Les conjectures de Stark sur les fonctions $L$ d'Artin en $s = 0$}, Progress in Mathematics \textbf{47}, Birkh\"auser, Boston, 1984.
+
+\bibitem[Zag91]{Zag91}
+D.~Zagier, \emph{Polylogarithms, Dedekind zeta functions and the algebraic $K$-theory of fields}, in \emph{Arithmetic Algebraic Geometry} (Texel, 1989), Progress in Mathematics \textbf{89}, Birkh\"auser, Boston, 1991, pp.~391--430.
+
+\end{thebibliography}
+
+\end{document}
