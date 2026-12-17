@@ -9,6 +9,7 @@
 \PassOptionsToPackage{hyphens}{url}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
 \def\UrlBreaks{\do\/\do-\do_}
+\newcommand{\chronitem}{\par\hangindent=1.05em\hangafter=1\noindent\makebox[1.05em][l]{\textbullet}}
 
 \hypersetup{
   pdftitle={Two Dedekind Zeta Values Recognize Arithmetical Equivalence of Number Fields},
@@ -85,13 +86,19 @@
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize First version: December 13, 2026. This version: December 13, 2026.
+\footnotesize $\vphantom{1}$First version: December 13, 2026.\footnotemark[1]\quad This version: December 17, 2026.
 \end{center}
 \vspace{0.25\baselineskip}
 
 \begin{abstract}
-Two number fields are arithmetically equivalent if their Dedekind zeta functions coincide identically. Building on Grothendieck's period conjecture for rational mixed Tate motives over number fields---established in our companion preprint using recent motivic universality, period orbit bound, and \'etale realization preprints---we prove that just two opposite-parity integer values recognize arithmetical equivalence completely. For opposite-parity integers $p, q \ge 2$, set $Z_{p,q}(F) := \zeta_F(p)\zeta_F(q)$ \textup{(e.g.\ $Z(F) := Z_{2,3}(F)$)}; then the polynomial relation ideal over $\Qbar(\pi)$ among $(Z_{p,q}(F_1), \dots, Z_{p,q}(F_r))$ equals identically the binomial relation ideal of $(\zeta_{F_1}(s), \dots, \zeta_{F_r}(s))$. Thus two fields are arithmetically equivalent iff $Z_{p,q}(F)$ and $Z_{p,q}(K)$ are algebraically dependent over $\Qbar(\pi)$, whereas no single parity suffices. Wedderburn splitting of Borel and Dirichlet regulators further yields multi-weight transcendence degrees, all-weight independence, linear independence of $\{1, Z_{p,q}(F_j)\}$ for pairwise non-arithmetically-equivalent fields, and tower independence under normal-closure separation.
+Two number fields are arithmetically equivalent if their Dedekind zeta functions coincide identically. Building on Grothendieck's period conjecture for rational mixed Tate motives over number fields---established in our companion preprint using recent motivic universality, period orbit bound, and \'etale realization preprints---we prove that just two opposite-parity integer values recognize arithmetical equivalence completely. For opposite-parity integers $p, q \ge 2$, set $Z_{p,q}(F) := \zeta_F(p)\zeta_F(q)$ \textup{(e.g.\ $Z(F) := Z_{2,3}(F)$)}; then the polynomial relation ideal over $\Qbar(\pi)$ among $(Z_{p,q}(F_1), \dots, Z_{p,q}(F_r))$ equals identically the binomial relation ideal of $(\zeta_{F_1}(s), \dots, \zeta_{F_r}(s))$. Thus two fields are arithmetically equivalent iff $Z_{p,q}(F)$ and $Z_{p,q}(K)$ are algebraically dependent over $\Qbar(\pi)$, whereas no single parity suffices. Wedderburn splitting of Borel and Dirichlet regulators further yields multi-weight transcendence degrees, all-weight independence, linear independence of $\{1, Z_{p,q}(F_j)\}$ for pairwise non-arithmetically-equivalent fields, and tower independence under normal-closure separation. The deduction of the main results from the stated Artin--Borel factorization inputs is verified in Lean.\footnotemark[2]
 \end{abstract}
+\footnotetext[1]{Public chronology (all times UTC):
+\chronitem 2026-12-13, 07:55:36 UTC --- v1 (GitHub, first public release): Full PDF and \LaTeX{} source posted publicly on GitHub (\url{https://github.com/david44hello/paper_two-dedekind-zeta-values-arithmetical-equivalence}).
+\chronitem 2026-12-13, 08:04:04 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25147536}{doi:10.5281/zenodo.25147536} (latest version at \href{https://doi.org/10.5281/zenodo.25147535}{doi:10.5281/zenodo.25147535}).
+\chronitem 2026-12-13, 08:07:49 UTC --- v1 (Hexagon Math): Submitted as \href{https://hexagonmath.org/2612.01627v1}{hexagon:2612.01627v1} (published live at 09:17:19 UTC the same day).
+\chronitem 2026-12-17, 22:27 UTC --- v2 with Lean 4 formalization (GitHub tag \texttt{v2}): Added verified Lean 4 formalization (\url{https://github.com/david44hello/paper_two-dedekind-zeta-values-arithmetical-equivalence/tree/v2/lean}).}
+\footnotetext[2]{Core structural results of this paper are formalized in Lean~4 (zero custom \mbox{axioms}; checked with \texttt{lake comparator} using \texttt{nanoda 0.4.32}; Lean source: \url{https://github.com/david44hello/paper_two-dedekind-zeta-values-arithmetical-equivalence/tree/v2/lean}). Details: the 29 compared theorems include 17 that use no external input: Lemma~\ref{lem:frob-generic}; the multiplicity formula of Section~\ref{subsec:wedderburn-split}; the passage from independent matrix entries to independent block determinants in Theorem~\ref{thm:wedderburn-factorization}(1) and the determinant formula~\eqref{eq:det-invariants}; character separation and the binomial-ideal identity behind Lemma~\ref{lem:artin-indep}; the parity covering~\eqref{eq:covering}; the algebraic step of Theorem~\ref{thm:main-two-value}(2c); the group-theoretic cores of Theorem~\ref{thm:main-two-value}(4), Corollary~\ref{cor:linear-tower}(2), and Proposition~\ref{prop:a4-sharpness}; and the representation- and group-theoretic content of Examples~5.1--5.4, including Perlis's Gassmann pair in $\GL_3(\FF_2)$. The other 12 take explicitly stated inputs as hypotheses (among them the conjugation identity~\eqref{eq:conj-equiv}, Corollary~1.3 of~\cite{Goe26a}, the conclusions of Theorem~\ref{thm:wedderburn-factorization}, and the Artin factorization together with the algebraic independence of irreducible Artin $L$-functions) and prove the projection statements of Lemma~\ref{lem:conj-equiv}, Proposition~\ref{prop:joint-eigenspace}, identity~\eqref{eq:zeta-binomial-ideal}, the remaining parts of Theorem~\ref{thm:main-two-value}, Corollary~\ref{cor:linear-tower}, and relation~\eqref{eq:a4-relation}. The motivic Betti--de~Rham comparison, the Borel--Beilinson--Zagier regulator comparison, the arithmetic identifications~\eqref{eq:subfield-zeta} and~\eqref{eq:subfield-reg} in Theorem~\ref{thm:wedderburn-factorization}(2), and the Chebotarev step of Lemma~\ref{lem:artin-indep} remain outside the formalization.}
 
 \section{Introduction}
 \label{sec:intro}
@@ -1145,7 +1152,7 @@ For a finite Galois extension $L/\QQ$ with $G = \Gal(L/\QQ)$, an integer $n \ge 
 
 \section*{Acknowledgments}
 
-This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
 
 \begin{thebibliography}{CdSLMS19}
 \raggedright

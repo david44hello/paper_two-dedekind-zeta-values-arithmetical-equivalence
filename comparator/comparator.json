@@ -1,0 +1,41 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "TwoZeta",
+  "theorem_names": [
+    "TwoZeta.Statements.lem_2_1_conj_equiv_and_proj",
+    "TwoZeta.Statements.prop_2_3_joint_eigenspace_indep",
+    "TwoZeta.Statements.lem_3_1_frob_reciprocity_ge_two",
+    "TwoZeta.Statements.lem_3_1_frob_reciprocity_weight_one",
+    "TwoZeta.Statements.lem_3_1_joint_genericity",
+    "TwoZeta.Statements.wedderburn_mult_eq_eigenspace_dim",
+    "TwoZeta.Statements.thm_1_2_1_generic_block_det_indep",
+    "TwoZeta.Statements.thm_1_2_2_block_det_invariants",
+    "TwoZeta.Statements.lem_4_1_character_lagrange_indep",
+    "TwoZeta.Statements.lem_4_1_monomial_binomial_ideal_and_trdeg",
+    "TwoZeta.Statements.lem_4_1_artin_binomial_ideal",
+    "TwoZeta.Statements.parity_covering",
+    "TwoZeta.Statements.thm_1_1_1_multi_weight_ideal_trdeg_disjoint",
+    "TwoZeta.Statements.thm_1_1_2a_exact_ideal_and_trdeg",
+    "TwoZeta.Statements.thm_1_1_2b_two_field_recognition",
+    "TwoZeta.Statements.thm_1_1_2c_single_parity_blind_spots",
+    "TwoZeta.Statements.thm_1_1_3_all_weight_indep",
+    "TwoZeta.Statements.thm_1_1_4_zeta_galois_orbits",
+    "TwoZeta.Statements.thm_1_1_4_permChar_cyclic_rank",
+    "TwoZeta.Statements.thm_1_1_4_two_val_cyclic_classes",
+    "TwoZeta.Statements.cor_1_3_1_linear_indep",
+    "TwoZeta.Statements.cor_1_3_2_group_core",
+    "TwoZeta.Statements.cor_1_3_2_galois_and_normal_closure_towers",
+    "TwoZeta.Statements.prop_1_4_a4_group_and_cubic_core",
+    "TwoZeta.Statements.prop_1_4_a4_two_val_relation",
+    "TwoZeta.Statements.ex_5_1_totally_real",
+    "TwoZeta.Statements.ex_5_2_s3_cubic",
+    "TwoZeta.Statements.ex_5_3_perlis_gl3_f2",
+    "TwoZeta.Statements.ex_5_4_trivial_rep_in_Iq"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

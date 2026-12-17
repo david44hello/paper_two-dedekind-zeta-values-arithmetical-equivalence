@@ -1,0 +1,34 @@
+claim_id	paper_ref	tex_lines_773d72c3	status	lean_declaration	notes
+L21_conj	Lemma 2.1 (eq. 2.3)	540-546,568-581	not formalized	""	Motivic Betti-de Rham comparison functoriality (no motivic cohomology in Mathlib)
+L21_proj	Lemma 2.1(1)-(3)	547-565,583-587	PROVED GIVEN CarlsonData	TwoZeta.Statements.lem_2_1_conj_equiv_and_proj	Projection vanishing on (2pi*i)^n Q, Q-linearity of eta_n, eigenspace vanishing, retained lift
+S22_borel	Section 2.2 (eq. 2.5-2.6)	594-637	not formalized	""	Beilinson-Borel-Zagier regulator comparison and functional equation (refereed [Bor77, BG02, Zag91])
+P23	Proposition 2.3	642-661	PROVED GIVEN [Goe26a Cor. 1.3]	TwoZeta.Statements.prop_2_3_joint_eigenspace_indep	Invertible affine transfer over A = Qbar(pi) of algebraic independence
+L31_a	Lemma 3.1 (n >= 2)	693-713	PROVED	TwoZeta.Statements.lem_3_1_frob_reciprocity_ge_two	Unconditional Frobenius reciprocity Hom_{K[G]}(E, W_n) ~= (E^{(c=s_n)})*
+L31_b	Lemma 3.1 (n = 1)	693-713	PROVED	TwoZeta.Statements.lem_3_1_frob_reciprocity_weight_one	Unconditional Frobenius reciprocity Hom_{K[G]}(E, W_1) ~= (E^{(c=+1)})* when E^G = 0
+L31_gen	Lemma 3.1 (joint genericity)	701-716	PROVED	TwoZeta.Statements.lem_3_1_joint_genericity	Unconditional preservation of algebraic independence under GL_iota(A) basis change
+S32_mult	Section 3.2 (dim M_{n,rho})	721-725	PROVED	TwoZeta.Statements.wedderburn_mult_eq_eigenspace_dim	Unconditional finrank Hom_{K[G]}(rho, W_n) = dim rho^{(c=s_n)} (and W_1 when rho^G = 0)
+T12_1	Theorem 1.2(1)	420-424,880-881	PROVED	TwoZeta.Statements.thm_1_2_1_generic_block_det_indep	Unconditional generic block determinant independence via diag(t_k, 1, ..., 1) specialization
+T12_2_det	Theorem 1.2(2) (eq. 3.3)	884-895	PROVED	TwoZeta.Statements.thm_1_2_2_block_det_invariants	Unconditional block-diagonal determinant det(blockDiagEnd d m X) = prod det(X_rho)^{d_rho}
+T12_2_arith	Theorem 1.2(2) (eq. 1.5-1.6)	425-439,897-899	not formalized	""	Arithmetic-Borel identification of det(T_n|_{W_n^H}) with zeta_F(n) and Reg(F)
+L41_lag	Lemma 4.1 (character separation)	923	PROVED	TwoZeta.Statements.lem_4_1_character_lagrange_indep	Unconditional Lagrange-interpolation separation of distinct characters
+L41_bin	Lemma 4.1 & Thm 1.1(1) core	930,936	PROVED	TwoZeta.Statements.lem_4_1_monomial_binomial_ideal_and_trdeg	Unconditional monomial binomial relation ideal and trdeg = expRank
+L41_cheb	Lemma 4.1 (Chebotarev/Dirichlet)	923-925	not formalized	""	Analytic Chebotarev density + Dirichlet-series uniqueness for Artin L-functions (covered by refereed [CN19 Cor. 9])
+L41_ideal	Lemma 4.1 (eq. 4.1)	911-931	PROVED GIVEN ZetaFactorizationSystem ([CN19 Cor. 9])	TwoZeta.Statements.lem_4_1_artin_binomial_ideal	Dedekind zeta function polynomial relation ideal equals binomial ideal
+T11_cov	Theorem 1.1(2) (eq. 4.3)	949-957	PROVED	TwoZeta.Statements.parity_covering	Unconditional parity covering I_p union I_q = G-hat for opposite-parity p, q >= 2
+T11_1	Theorem 1.1(1) (eq. 1.2)	346-359,934-939	PROVED GIVEN ZetaFactorizationSystem	TwoZeta.Statements.thm_1_1_1_multi_weight_ideal_trdeg_disjoint	Conditional transfer from Thm 1.2 data: multi-weight trdeg, scaled binomial ideal, linear disjointness of Reg(F_j)
+T11_2a	Theorem 1.1(2a) (eq. 1.3-1.4, 4.6)	369-384,940-984	PROVED GIVEN ZetaFactorizationSystem	TwoZeta.Statements.thm_1_1_2a_exact_ideal_and_trdeg	Conditional transfer: proves scalar cancellation from evalAt, exact ideal equality, and two-value trdeg
+T11_2b	Theorem 1.1(2b)	385-391,986	PROVED GIVEN ZetaFactorizationSystem	TwoZeta.Statements.thm_1_1_2b_two_field_recognition	Conditional transfer: sharp 4-way equivalence of Gassmann equiv, Z_{p,q} equality, alg ratio, alg dependence
+T11_2c	Theorem 1.1(2c)	392,988	PROVED	TwoZeta.Statements.thm_1_1_2c_single_parity_blind_spots	Unconditional algebraic deduction from ratio x/y in A^x (critical values [Sie37, Kli62, Sie69] outside Lean)
+T11_3	Theorem 1.1(3)	395-404,991	PROVED GIVEN ZetaFactorizationSystem	TwoZeta.Statements.thm_1_1_3_all_weight_indep	Conditional transfer: all-weight algebraic independence over K_0 = Qbar jointly with pi and Reg(F)
+T11_4a	Theorem 1.1(4) (bullet 1)	406-408,994	PROVED GIVEN ZetaFactorizationSystem + orbit hypotheses	TwoZeta.Statements.thm_1_1_4_zeta_galois_orbits	All-subfields rank = #Galois orbits in I_n, attained by cyclic subgroups
+T11_4b_grp	Theorem 1.1(4) (bullet 2 group core)	409,996	PROVED	TwoZeta.Statements.thm_1_1_4_permChar_cyclic_rank	Unconditional finite-group Artin rank: rank_Q {permChar H} = #conj classes of cyclic subgroups
+T11_4b	Theorem 1.1(4) (bullet 2)	409,996	PROVED GIVEN ZetaFactorizationSystem	TwoZeta.Statements.thm_1_1_4_two_val_cyclic_classes	Conditional transfer: trdeg of {Z_{p,q}(L^H)} = #conj classes of cyclic subgroups
+C13_1	Corollary 1.3(1)	449-453,1000	PROVED GIVEN ZetaFactorizationSystem	TwoZeta.Statements.cor_1_3_1_linear_indep	Conditional transfer: A-linear independence of {1, Z_{p,q}(F_j)} and totally real odd-q specialization
+C13_2_grp	Corollary 1.3(2) (group core)	454-458,1003-1005	PROVED	TwoZeta.Statements.cor_1_3_2_group_core	Unconditional Galois kernel uniqueness and normal-closure upper-triangular witness matrix
+C13_2	Corollary 1.3(2)	454-458,1003-1005	PROVED GIVEN ZetaFactorizationSystem	TwoZeta.Statements.cor_1_3_2_galois_and_normal_closure_towers	Conditional transfer: Galois two-field independence and normal-closure-separated tower independence
+P14_grp	Proposition 1.4 (A_4 & cubic core)	464-472,1116-1130	PROVED	TwoZeta.Statements.prop_1_4_a4_group_and_cubic_core	Unconditional A_4 > V_4 > C_2 > 1 Brauer-Kuroda relation 3*theta_2 = 2*theta_1 + theta_3 + cubic roots & F_2-rank 2
+P14_val	Proposition 1.4 (eq. 1.7)	469,1129	PROVED GIVEN ZetaFactorizationSystem	TwoZeta.Statements.prop_1_4_a4_two_val_relation	Conditional transfer: Z_{p,q}(F_2)^3 = Z_{p,q}(F_1)^2 * Z_{p,q}(L) for all p, q >= 2
+E51	Example 5.1	1132-1134	PROVED	TwoZeta.Statements.ex_5_1_totally_real	Unconditional totally real c = 1 eigenspaces W_p = bot, W_q = top
+E52	Example 5.2	1136-1144	PROVED	TwoZeta.Statements.ex_5_2_s3_cubic	Unconditional concrete S_3 representations (1, sgn, V_2), m_2=(0,1,1), m_3=(1,0,1), dim^H=(1,0,1)
+E53	Example 5.3	1146-1148	PROVED	TwoZeta.Statements.ex_5_3_perlis_gl3_f2	Unconditional Perlis GL_3(F_2) degree-7 non-conjugate Gassmann pair (|G|=168, index 7)
+E54	Example 5.4	1150-1152	PROVED	TwoZeta.Statements.ex_5_4_trivial_rep_in_Iq	Unconditional trivial constituent 1 in I_q forces lambda = mu != 0 and w_F = w_K

@@ -1,0 +1,27 @@
+step_id	paper_ref	tex_lines_773d72c3	lean_declaration	route_note
+S_L21_1	Lemma 2.1(1)	557,583	TwoZeta.Statements.lem_2_1_conj_equiv_and_proj	Paper route from CarlsonData.h_conj
+S_L21_2	Lemma 2.1(2)-(3)	558-563,584-587	TwoZeta.Statements.lem_2_1_conj_equiv_and_proj	Paper route: opposite eigenspace vanishing and retained lift
+S_P23	Proposition 2.3	642-661	TwoZeta.Statements.prop_2_3_joint_eigenspace_indep	Paper route: invertible affine map over A preserves algebraic independence
+S_L31_1	Lemma 3.1 (ev_1 iso, n>=2 & n=1)	695-713	TwoZeta.Statements.lem_3_1_frob_reciprocity_ge_two;TwoZeta.Statements.lem_3_1_frob_reciprocity_weight_one	Paper route: explicit inverse via involution projection
+S_L31_2	Lemma 3.1 (joint genericity)	701-716	TwoZeta.Statements.lem_3_1_joint_genericity	Paper route: GL_iota(A) basis change preserves algebraic independence
+S_32_M	Section 3.2 (dim M_{n,rho})	721-725	TwoZeta.Statements.wedderburn_mult_eq_eigenspace_dim	Paper route via Frobenius reciprocity + dual finrank
+S_T12_1	Theorem 1.2(1)	880-881	TwoZeta.Statements.thm_1_2_1_generic_block_det_indep	Paper route: diagonal specialization diag(t_k, 1, ..., 1)
+S_T12_2	Theorem 1.2(2) (eq. 3.3)	884-895	TwoZeta.Statements.thm_1_2_2_block_det_invariants	Paper route: block-diagonal determinant via induction and Matrix.det_blockDiagonal
+S_L41_A	Lemma 4.1 (Lagrange separation)	923	TwoZeta.Statements.lem_4_1_character_lagrange_indep	Paper route: multivariate Lagrange indicator polynomials
+S_L41_B	Lemma 4.1 & Thm 1.1(1) monomial ideal	930,936	TwoZeta.Statements.lem_4_1_monomial_binomial_ideal_and_trdeg	Paper route: collision-fiber binomial grouping + transcendence basis
+S_L41_I	Lemma 4.1 (eq. 4.1)	911-931	TwoZeta.Statements.lem_4_1_artin_binomial_ideal	Paper route: binomial ideal equality for Dedekind zeta functions from Artin factorization and [CN19 Cor. 9]
+S_T11_C	Theorem 1.1(2) covering (eq. 4.3)	949-957	TwoZeta.Statements.parity_covering	Paper route: involution eigenspace complement splitting
+S_T11_1	Theorem 1.1(1)	934-939	TwoZeta.Statements.thm_1_1_1_multi_weight_ideal_trdeg_disjoint	Paper route: weight-block direct sum, scaled binomials, IntermediateField.LinearDisjoint
+S_T11_2a	Theorem 1.1(2a) (scalar cancellation & ideal)	940-984	TwoZeta.Statements.thm_1_1_2a_exact_ideal_and_trdeg	Paper route: scalar cancellation deduced from evalAt at p, q
+S_T11_2b	Theorem 1.1(2b)	986	TwoZeta.Statements.thm_1_1_2b_two_field_recognition	Route diff: uses nonzero relation ideal colliding pair + trivial coord 1 instead of trdeg proportionality
+S_T11_2c	Theorem 1.1(2c)	988	TwoZeta.Statements.thm_1_1_2c_single_parity_blind_spots	Paper route: linear polynomial X_0 - c X_1
+S_T11_3	Theorem 1.1(3)	991	TwoZeta.Statements.thm_1_1_3_all_weight_indep	Paper route: tower transcendence over K_0(pi)
+S_T11_4a	Theorem 1.1(4) bullet 1	994	TwoZeta.Statements.thm_1_1_4_zeta_galois_orbits	Duality + strong induction on orderOf g + orthogonality
+S_T11_4b	Theorem 1.1(4) bullet 2	996	TwoZeta.Statements.thm_1_1_4_permChar_cyclic_rank;TwoZeta.Statements.thm_1_1_4_two_val_cyclic_classes	Quotient factorization + max-cardinality support contradiction
+S_C13_1	Corollary 1.3(1)	1000	TwoZeta.Statements.cor_1_3_1_linear_indep	Paper route: distinct monomials with trivial coord 1
+S_C13_2	Corollary 1.3(2)	1003-1005	TwoZeta.Statements.cor_1_3_2_group_core;TwoZeta.Statements.cor_1_3_2_galois_and_normal_closure_towers	Paper route: normalCore witness g_j and upper-triangular difference functionals
+S_P14	Proposition 1.4	1116-1130	TwoZeta.Statements.prop_1_4_a4_group_and_cubic_core;TwoZeta.Statements.prop_1_4_a4_two_val_relation	Paper route: concrete A_4 chain, 3*theta_2 = 2*theta_1 + theta_3, IVT+Vieta cubic roots, F_2-rank 2
+S_E51	Example 5.1	1132-1134	TwoZeta.Statements.ex_5_1_totally_real	Paper route: c = 1
+S_E52	Example 5.2	1136-1144	TwoZeta.Statements.ex_5_2_s3_cubic	Paper route: explicit S_3 irreducibles 1, sgn, V_2
+S_E53	Example 5.3	1146-1148	TwoZeta.Statements.ex_5_3_perlis_gl3_f2	Route diff: conceptual finite Fourier orthogonality on (ZMod 2)^3 + 3 transvections
+S_E54	Example 5.4	1150-1152	TwoZeta.Statements.ex_5_4_trivial_rep_in_Iq	Paper route: trivial coordinate 1 forces lambda = mu != 0
