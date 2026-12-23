@@ -80,25 +80,31 @@
 \subjclass[2020]{Primary 11R42, 11J81; Secondary 11R70, 14F42, 19F27}
 \keywords{Dedekind zeta function, arithmetical equivalence, Borel regulator, Artin $L$-functions, Grothendieck's period conjecture, algebraic independence}
 
+\usepackage{xurl}
+\dimen\footins=9.2in
 \begin{document}
 
 \maketitle
 
 \begin{center}
-\vspace{-1.2\baselineskip}
-\footnotesize $\vphantom{1}$First version: December 13, 2026.\footnotemark[1]\quad This version: December 17, 2026.
+\vspace{-1.6\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25147536}{December 13, 2026}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/GRQGA.KOKFN}{mathpreprints.org/GRQGA.KOKFN}
 \end{center}
-\vspace{0.25\baselineskip}
+\vspace{0.05\baselineskip}
 
 \begin{abstract}
-Two number fields are arithmetically equivalent if their Dedekind zeta functions coincide identically. Building on Grothendieck's period conjecture for rational mixed Tate motives over number fields---established in our companion preprint using recent motivic universality, period orbit bound, and \'etale realization preprints---we prove that just two opposite-parity integer values recognize arithmetical equivalence completely. For opposite-parity integers $p, q \ge 2$, set $Z_{p,q}(F) := \zeta_F(p)\zeta_F(q)$ \textup{(e.g.\ $Z(F) := Z_{2,3}(F)$)}; then the polynomial relation ideal over $\Qbar(\pi)$ among $(Z_{p,q}(F_1), \dots, Z_{p,q}(F_r))$ equals identically the binomial relation ideal of $(\zeta_{F_1}(s), \dots, \zeta_{F_r}(s))$. Thus two fields are arithmetically equivalent iff $Z_{p,q}(F)$ and $Z_{p,q}(K)$ are algebraically dependent over $\Qbar(\pi)$, whereas no single parity suffices. Wedderburn splitting of Borel and Dirichlet regulators further yields multi-weight transcendence degrees, all-weight independence, linear independence of $\{1, Z_{p,q}(F_j)\}$ for pairwise non-arithmetically-equivalent fields, and tower independence under normal-closure separation. The deduction of the main results from the stated Artin--Borel factorization inputs is verified in Lean.\footnotemark[2]
+Two number fields are arithmetically equivalent if their Dedekind zeta functions coincide identically. Building on Grothendieck's period conjecture for rational mixed Tate motives over number fields---established in our companion preprint using recent motivic universality, period orbit bound, and \'etale realization preprints---we prove that just two opposite-parity integer values recognize arithmetical equivalence completely. For opposite-parity integers $p, q \ge 2$, set $Z_{p,q}(F) := \zeta_F(p)\zeta_F(q)$ \textup{(e.g.\ $Z(F) := Z_{2,3}(F)$)}; then the polynomial relation ideal over $\Qbar(\pi)$ among $(Z_{p,q}(F_1), \dots, Z_{p,q}(F_r))$ equals identically the binomial relation ideal of $(\zeta_{F_1}(s), \dots, \zeta_{F_r}(s))$. Thus two fields are arithmetically equivalent iff $Z_{p,q}(F)$ and $Z_{p,q}(K)$ are algebraically dependent over $\Qbar(\pi)$, whereas no single parity suffices. Wedderburn splitting of Borel and Dirichlet regulators further yields multi-weight transcendence degrees, all-weight independence, linear independence of $\{1, Z_{p,q}(F_j)\}$ for pairwise non-arithmetically-equivalent fields, and tower independence under normal-closure separation.\footnotemark[2]
 \end{abstract}
-\footnotetext[1]{Public chronology (all times UTC):
-\chronitem 2026-12-13, 07:55:36 UTC --- v1 (GitHub, first public release): Full PDF and \LaTeX{} source posted publicly on GitHub (\url{https://github.com/david44hello/paper_two-dedekind-zeta-values-arithmetical-equivalence}).
-\chronitem 2026-12-13, 08:04:04 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25147536}{doi:10.5281/zenodo.25147536} (latest version at \href{https://doi.org/10.5281/zenodo.25147535}{doi:10.5281/zenodo.25147535}).
-\chronitem 2026-12-13, 08:07:49 UTC --- v1 (Hexagon Math): Submitted as \href{https://hexagonmath.org/2612.01627v1}{hexagon:2612.01627v1} (published live at 09:17:19 UTC the same day).
-\chronitem 2026-12-17, 22:27 UTC --- v2 with Lean 4 formalization (GitHub tag \texttt{v2}): Added verified Lean 4 formalization (\url{https://github.com/david44hello/paper_two-dedekind-zeta-values-arithmetical-equivalence/tree/v2/lean}).}
-\footnotetext[2]{Core structural results of this paper are formalized in Lean~4 (zero custom \mbox{axioms}; checked with \texttt{lake comparator} using \texttt{nanoda 0.4.32}; Lean source: \url{https://github.com/david44hello/paper_two-dedekind-zeta-values-arithmetical-equivalence/tree/v2/lean}). Details: the 29 compared theorems include 17 that use no external input: Lemma~\ref{lem:frob-generic}; the multiplicity formula of Section~\ref{subsec:wedderburn-split}; the passage from independent matrix entries to independent block determinants in Theorem~\ref{thm:wedderburn-factorization}(1) and the determinant formula~\eqref{eq:det-invariants}; character separation and the binomial-ideal identity behind Lemma~\ref{lem:artin-indep}; the parity covering~\eqref{eq:covering}; the algebraic step of Theorem~\ref{thm:main-two-value}(2c); the group-theoretic cores of Theorem~\ref{thm:main-two-value}(4), Corollary~\ref{cor:linear-tower}(2), and Proposition~\ref{prop:a4-sharpness}; and the representation- and group-theoretic content of Examples~5.1--5.4, including Perlis's Gassmann pair in $\GL_3(\FF_2)$. The other 12 take explicitly stated inputs as hypotheses (among them the conjugation identity~\eqref{eq:conj-equiv}, Corollary~1.3 of~\cite{Goe26a}, the conclusions of Theorem~\ref{thm:wedderburn-factorization}, and the Artin factorization together with the algebraic independence of irreducible Artin $L$-functions) and prove the projection statements of Lemma~\ref{lem:conj-equiv}, Proposition~\ref{prop:joint-eigenspace}, identity~\eqref{eq:zeta-binomial-ideal}, the remaining parts of Theorem~\ref{thm:main-two-value}, Corollary~\ref{cor:linear-tower}, and relation~\eqref{eq:a4-relation}. The motivic Betti--de~Rham comparison, the Borel--Beilinson--Zagier regulator comparison, the arithmetic identifications~\eqref{eq:subfield-zeta} and~\eqref{eq:subfield-reg} in Theorem~\ref{thm:wedderburn-factorization}(2), and the Chebotarev step of Lemma~\ref{lem:artin-indep} remain outside the formalization.}
+{\renewcommand{\footnotesize}{\fontsize{6.9}{7.9}\selectfont}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_two-dedekind-zeta-values-arithmetical-equivalence/tree/main/timestamps}{timestamp proofs} on GitHub):
+\leftmargini=2\labelsep\begin{itemize}\raggedright
+\item \textbf{2026-12-13, 08:04 UTC} --- v1.07: \href{https://doi.org/10.5281/zenodo.25147536}{doi:10.5281/zenodo.25147536} (latest \href{https://doi.org/10.5281/zenodo.25147535}{25147535}) $\cdot$ \href{https://github.com/david44hello/paper_two-dedekind-zeta-values-arithmetical-equivalence/tree/v1.07}{GitHub v1.07} $\cdot$ \href{https://hexagonmath.org/2612.01627}{Hexagon 2612.01627}
+\item \textbf{2026-12-17, 22:37 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25354596}{doi:10.5281/zenodo.25354596} $\cdot$ \href{https://github.com/david44hello/paper_two-dedekind-zeta-values-arithmetical-equivalence/tree/v2}{GitHub v2}
+\item \textbf{2026-12-23, 05:22 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25454582}{doi:10.5281/zenodo.25454582} $\cdot$ \href{https://github.com/david44hello/paper_two-dedekind-zeta-values-arithmetical-equivalence/tree/v3}{GitHub v3}
+\end{itemize}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_two-dedekind-zeta-values-arithmetical-equivalence/tree/v2/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 17 of 29 checked statements are proved unconditionally (the abstract Frobenius-reciprocity and basis-change steps of~Lemma~3.1, the multiplicity formula of~Section~3.2, the generic block-determinant step of~part~1 of~Theorem~1.2 and~equation~3.3, character separation and the monomial binomial-ideal identity behind~Lemma~4.1, the parity covering in~equation~4.3, the algebraic step of~part~2c of~Theorem~1.1, the group-theoretic cores of~part~4 of~Theorem~1.1, part~2 of~Corollary~1.3, and~Proposition~1.4, and the group- and representation-theoretic content of~Examples~5.1--5.4 including Perlis's pair in~$GL_3$ over~$F_2$), and 12 (the projection statements of~Lemma~2.1, Proposition~2.3, the binomial-ideal conclusion of~Lemma~4.1 in~equation~4.1, the remaining parts of~Theorem~1.1, Corollary~1.3, and~equation~1.7) are proved from the conjugation identity in~equation~2.3, the affine comparison for~Proposition~2.3, Corollary~1.3 of~\cite{Goe26a}, the conclusions of~Theorem~1.2, Artin factorization together with algebraic independence of irreducible Artin $L$-functions, and the character-average, orbit-constancy, cyclotomic-invariance, and orbit-sum independence hypotheses for~part~4 of~Theorem~1.1, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). The motivic Betti--de~Rham comparison, the Borel--Beilinson--Zagier regulator comparison, the arithmetic identifications in~equations~1.5 and~1.6 of~part~2 of~Theorem~1.2, and the Chebotarev step of~Lemma~4.1 are not formalized as stated.}
+}
+\setcounter{footnote}{2}
 
 \section{Introduction}
 \label{sec:intro}
@@ -1152,7 +1158,7 @@ For a finite Galois extension $L/\QQ$ with $G = \Gal(L/\QQ)$, an integer $n \ge 
 
 \section*{Acknowledgments}
 
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
 
 \begin{thebibliography}{CdSLMS19}
 \raggedright
